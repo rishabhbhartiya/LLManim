@@ -1,0 +1,33 @@
+# ~35 s: three ideas that make generation faster.
+title: Three ways to make LLMs faster
+scenes:
+  - type: title
+    text: Making Generation Fast
+    subtitle: Cache, speculate, tile
+    narration: "Generating text is slow because the model writes one token at a time. Three ideas speed that up."
+
+  - type: kv_cache
+    heading: 1. Cache keys and values
+    tokens: [The, cat, sat, "on", the]
+    narration: "First, never recompute old tokens: keep their keys and values in a cache."
+
+  - type: speculative_decoding
+    heading: 2. Guess ahead
+    context: "The capital of France is"
+    draft: [Paris, ",", a, city, of]
+    accepted: 2
+    correction: which
+    narration: "Second, a small draft model guesses several tokens, and the big model checks them in one pass. The tokens here are an example."
+
+  - type: flash_attention
+    heading: 3. Tile the attention
+    tiles: 4
+    context: 4096
+    narration: "Third, FlashAttention computes the attention matrix in small tiles that stay in fast memory, so the huge matrix is never stored."
+
+  - type: bullets
+    heading: Same answers, less waiting
+    items:
+      - Caching removes repeated work
+      - Speculation uses the big model once for several tokens
+      - Tiling cuts memory traffic

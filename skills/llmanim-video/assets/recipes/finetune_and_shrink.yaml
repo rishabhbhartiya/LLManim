@@ -1,0 +1,27 @@
+# ~30 s: adapt a model cheaply (LoRA), then make it smaller (quantization).
+title: Fine-tune and shrink an LLM
+scenes:
+  - type: title
+    text: Fine-Tune It, Then Shrink It
+    subtitle: LoRA and quantization
+    narration: "Two tricks make big models practical: train only a tiny add-on, then store the weights with fewer bits."
+
+  - type: lora
+    heading: LoRA
+    d_in: 4096
+    d_out: 4096
+    rank: 8
+    narration: "LoRA freezes the big weight matrix and learns two thin matrices whose product is the update. Under half a percent of the parameters."
+
+  - type: quantization
+    heading: Quantization
+    bits: [8, 4]
+    params_billion: 7
+    narration: "Quantization rounds each weight onto a coarse grid. The sample weights here are random, but the memory savings are real arithmetic."
+
+  - type: bullets
+    heading: Together
+    items:
+      - Train only the small adapter
+      - Store the frozen model in 4 or 8 bits
+      - A big model fits on one consumer GPU

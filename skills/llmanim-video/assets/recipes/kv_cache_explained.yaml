@@ -1,0 +1,20 @@
+# ~20 s: why generating text gets cheaper with a cache. (Wide diagram: keep it landscape.)
+title: The KV cache explained
+scenes:
+  - type: title
+    text: The KV Cache
+    subtitle: Why LLMs generate fast
+    narration: "Every new word an LLM writes needs the keys and values of all the words before it."
+
+  - type: kv_cache
+    heading: Remember, don't recompute
+    tokens: [The, cat, sat, "on", the]
+    narration: "So the model stores them in a cache. Each new token adds just one slot, instead of redoing everything."
+
+  - type: bullets
+    heading: The trade-off
+    items:
+      - Much less compute per token
+      - The cache grows with context length
+      - Long chats are limited by memory
+    narration: "The price is memory. A longer conversation means a bigger cache."

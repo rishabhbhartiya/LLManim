@@ -409,6 +409,22 @@ LLManim/
 
 ---
 
+## Claude skill
+
+[`skills/llmanim-video/`](skills/llmanim-video) is an [Agent Skill](https://agentskills.io): it lets Claude (and other
+agents that support the format) turn a request such as "animate how attention works" into a rendered explainer
+video. It writes the YAML spec from a ready-made recipe, checks it, previews every scene as a contact sheet,
+and then renders the video with subtitles and YouTube chapters.
+
+- **claude.ai:** download `llmanim-video.skill` from the [latest release](https://github.com/rishabhbhartiya/LLManim/releases/latest),
+  then Customize → Skills → upload.
+- **Claude Code:** copy `skills/llmanim-video/` to `~/.claude/skills/llmanim-video/`.
+
+The skill installs LLManim and Manim on first use, so its sandbox needs access to PyPI.
+Release steps: [docs/RELEASING.md](docs/RELEASING.md).
+
+---
+
 ## Contributing
 
 Contributions are welcome — new components, bug fixes, example videos, or docs improvements.

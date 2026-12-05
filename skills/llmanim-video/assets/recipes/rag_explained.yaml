@@ -1,0 +1,33 @@
+# ~30 s: retrieval-augmented generation.
+title: How RAG works
+scenes:
+  - type: title
+    text: Retrieval-Augmented Generation
+    subtitle: Give the model something to read
+    narration: "A language model only knows what it saw in training. Retrieval lets it look things up before answering."
+
+  - type: embedding_space
+    heading: Meaning becomes position
+    analogies: [[man, woman], [king, queen]]
+    narration: "Text is turned into vectors, so similar meanings sit close together. The positions here are schematic."
+
+  - type: code
+    heading: Finding the closest chunks
+    filename: retrieve.py
+    code: |
+      def retrieve(query, chunks, embed, k=3):
+          q = embed(query)
+          scores = [q @ embed(c) for c in chunks]
+          best = sorted(range(len(chunks)), key=lambda i: -scores[i])
+          return [chunks[i] for i in best[:k]]
+    highlight:
+      - {lines: [2, 2], note: "embed the question"}
+      - {lines: [3, 3], note: "score every chunk by similarity"}
+      - {lines: [4, 5], note: "keep the top k"}
+    narration: "Retrieval embeds the question, scores every stored chunk by similarity, and keeps the best few."
+
+  - type: pipeline
+    heading: The full flow
+    steps: [Question, Embed, Vector search, Top chunks, LLM, Answer]
+    details: [user query, to a vector, nearest neighbours, added to the prompt, reads them, grounded reply]
+    narration: "Those chunks are added to the prompt, and the model answers using them. That grounds the reply in your own documents."

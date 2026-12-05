@@ -1,0 +1,26 @@
+# ~45 s: how training actually behaves.
+title: How neural networks learn
+scenes:
+  - type: title
+    text: How Training Works
+    subtitle: Step size, optimizers, schedules, scale
+    narration: "Training is repeated small steps downhill. Four ideas decide how well that goes."
+
+  - type: gradient_descent
+    heading: The learning rate
+    learning_rates: [0.05, 0.4, 1.05]
+    narration: "Too small and progress crawls. About right and it lands quickly. Too large and the steps overshoot and diverge. This is a toy loss curve."
+
+  - type: optimizer_race
+    heading: Smarter optimizers
+    narration: "On a steep, narrow valley, plain gradient descent zig-zags. Momentum builds speed along the valley, and Adam adapts every direction. Again, a toy problem."
+
+  - type: lr_schedule
+    heading: Schedules
+    schedules: [warmup_cosine, warmup_linear]
+    narration: "In practice the learning rate warms up, then decays. Cosine decay is the most common choice."
+
+  - type: scaling_law
+    heading: Scaling laws
+    exponent: 0.05
+    narration: "And across many orders of magnitude, loss falls as a power law of compute. This curve is illustrative, generated from an assumed exponent."

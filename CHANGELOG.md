@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Claude skill `skills/llmanim-video/` (also attached to each GitHub release as `llmanim-video.skill`) and
+  `docs/RELEASING.md` with the release checklist.
+
 ## [0.1.4]
 
 ### Added

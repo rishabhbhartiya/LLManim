@@ -1,0 +1,32 @@
+# ~35 s: how chat models learn from human preferences.
+title: From base model to assistant
+scenes:
+  - type: title
+    text: Teaching a Model What We Prefer
+    subtitle: RLHF and DPO
+    narration: "A model that predicts text is not yet a helpful assistant. Preference training closes the gap."
+
+  - type: pipeline
+    heading: The RLHF recipe
+    steps: [Pretrained model, Supervised fine-tuning, Reward model, RL update]
+    details: [predicts text, learns from demonstrations, scores answers, shifts toward high reward]
+    narration: "First fine-tune on good demonstrations. Then train a reward model from human comparisons, and use reinforcement learning to push the model toward higher reward."
+
+  - type: preference_pairs
+    heading: The training signal
+    method: rlhf
+    narration: "The signal is a pair of answers where people preferred one. These two answers and their scores are an example."
+
+  - type: preference_pairs
+    heading: DPO skips the reward model
+    method: dpo
+    reward_chosen: 0
+    reward_rejected: 0
+    narration: "Direct preference optimisation uses the same kind of pairs, shown here as a toy example, but skips the reward model and the reinforcement learning loop."
+
+  - type: bullets
+    heading: Takeaways
+    items:
+      - Humans compare answers; they do not write scores
+      - RLHF learns a reward, then optimises it
+      - DPO optimises the preference directly

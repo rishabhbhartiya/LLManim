@@ -1,0 +1,36 @@
+# ~50 s: the core ideas of statistical inference.
+title: Statistical inference, visually
+scenes:
+  - type: title
+    text: Inference in Four Pictures
+    subtitle: From samples to conclusions
+    narration: "Statistics lets us say something about a whole population from a small sample. Here are four key ideas."
+
+  - type: distribution
+    heading: Small samples have heavy tails
+    kind: t
+    params: {df: 3}
+    sweep: {param: df, values: [3, 10, 30]}
+    narration: "The t distribution has heavy tails when the sample is small, and approaches the normal curve as it grows."
+
+  - type: confidence_interval
+    heading: What 90 percent confidence means
+    mu: 50
+    sd: 10
+    n: 25
+    level: 0.9
+    repeats: 30
+    narration: "If we repeated the study many times, about nine in ten of these simulated intervals would capture the true mean."
+
+  - type: hypothesis_test
+    heading: Is the result significant?
+    statistic: 2.3
+    test: t
+    df: 12
+    tail: right
+    narration: "A hypothesis test asks how surprising our statistic would be if nothing were going on. The shaded area is the p-value."
+
+  - type: bayes_update
+    heading: Updating beliefs
+    generate: {n: 20, p: 0.7, seed: 2}
+    narration: "Bayesian inference starts with a prior belief and sharpens it with every observation. These coin flips are simulated."

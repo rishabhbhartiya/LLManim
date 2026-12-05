@@ -1,0 +1,31 @@
+# ~30 s vertical (9:16) short. Scenes chosen for a TALL frame: a square heatmap, a tall block diagram,
+# a text card. (Wide scenes such as kv_cache, pipeline or flash_attention come out small in portrait.)
+title: Inside a transformer in 30 seconds
+format: vertical
+scenes:
+  - type: title
+    text: How a Transformer Reads
+    subtitle: In 30 seconds
+    narration: "Here is the core of every chatbot, in three steps."
+
+  - type: attention
+    heading: 1. Words look at each other
+    tokens: [the, animal, didn't, cross, it]
+    weights:
+      - [1.00, 0.00, 0.00, 0.00, 0.00]
+      - [0.30, 0.70, 0.00, 0.00, 0.00]
+      - [0.10, 0.50, 0.40, 0.00, 0.00]
+      - [0.10, 0.30, 0.20, 0.40, 0.00]
+      - [0.05, 0.80, 0.05, 0.02, 0.08]
+    query: 4
+    narration: "Each word decides which earlier words matter. These weights are an illustrative example."
+
+  - type: transformer_block
+    heading: 2. Stack the blocks
+    style: gpt
+    narration: "Attention plus a feed-forward network makes one block, repeated dozens of times."
+
+  - type: text
+    text: "3. Predict the next word."
+    size: 52
+    narration: "At the top, the model scores every possible next word, and picks one."

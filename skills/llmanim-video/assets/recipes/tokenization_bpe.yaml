@@ -1,0 +1,31 @@
+# ~45 s: from text to token ids.
+title: How text becomes tokens
+scenes:
+  - type: title
+    text: Tokens, Not Words
+    subtitle: Byte-pair encoding
+    narration: "Language models do not read letters or words. They read tokens, chosen by a simple counting algorithm."
+
+  - type: tokens
+    heading: One sentence, many tokens
+    tokens: [Un, believ, able, "!"]
+    highlight: [1]
+    narration: "A rare word is split into familiar pieces, so the model never meets a word it cannot represent."
+
+  - type: bpe_train
+    heading: Learning the pieces
+    words: {low: 5, lower: 2, newest: 6, widest: 3}
+    merges: 5
+    narration: "Byte-pair encoding starts from single characters and repeatedly merges the most frequent adjacent pair. This is a tiny example corpus."
+
+  - type: embedding_lookup
+    heading: Each token becomes a vector
+    token: king
+    token_id: 4
+    narration: "Each token id then selects a row of the embedding matrix, which is the vector the network actually works with."
+
+  - type: context_window
+    heading: The context window
+    max_tokens: 16
+    fill: 12
+    narration: "And the number of tokens the model can read at once is its context window."
