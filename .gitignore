@@ -41,3 +41,4 @@ Thumbs.db
 # Build artifacts
 *.whl
 *.tar.gzmedia/
+docs/_build/
