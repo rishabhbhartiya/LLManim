@@ -1,0 +1,19 @@
+:root{
+  --ll-token:#4CAF50;--ll-embed:#2196F3;--ll-attn:#9C27B0;--ll-ffn:#FF9800;
+  --ll-norm:#00BCD4;--ll-out:#F44336;--ll-hl:#FFEB3B;
+}
+.ll-hero{text-align:center;padding:2.2rem 1rem 1.4rem;border-radius:18px;margin:0 0 1.6rem;
+  background:linear-gradient(135deg,rgba(156,39,176,.14),rgba(33,150,243,.14));
+  border:1px solid rgba(156,39,176,.25)}
+.ll-hero h1{margin:.2rem 0;font-size:2.6rem;letter-spacing:-.02em}
+.ll-hero p.tag{font-size:1.1rem;opacity:.85;margin:.2rem 0 1rem}
+.ll-hero img{width:92px}
+.ll-pills{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.6rem 0 0}
+.ll-pill{font-size:.78rem;padding:.18rem .7rem;border-radius:999px;color:#fff;font-weight:600}
+.ll-pill.t{background:var(--ll-token)}.ll-pill.e{background:var(--ll-embed)}
+.ll-pill.a{background:var(--ll-attn)}.ll-pill.f{background:var(--ll-ffn)}
+.ll-pill.n{background:var(--ll-norm)}.ll-pill.o{background:var(--ll-out)}
+.ll-badges{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:1rem}
+.ll-badges img{height:20px}
+.sd-card{transition:transform .15s ease, box-shadow .15s ease}
+.sd-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.18)!important}
