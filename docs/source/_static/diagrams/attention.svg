@@ -1,0 +1,264 @@
+<svg width="576pt" height="542pt"
+ viewBox="0.00 0.00 576.00 542.35" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.78 0.78) rotate(0) translate(4 689)">
+<title>inheritance</title>
+
+<g id="node1" class="node">
+<title>llmanim.attention.qkv_projection.InputMatrix</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="697.5,-685 549.5,-685 549.5,-666 697.5,-666 697.5,-685"/>
+<text text-anchor="middle" x="623.5" y="-673" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">qkv_projection.InputMatrix</text>
+</g>
+
+<g id="node2" class="node">
+<title>VGroup</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="483,-352 331,-352 331,-333 483,-333 483,-352"/>
+<text text-anchor="middle" x="407" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VGroup</text>
+</g>
+
+<g id="edge16" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.qkv_projection.InputMatrix</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M408.12,-352.1C409.22,-395.36 419.84,-573.62 519,-657.5 526.41,-663.77 535.21,-668.21 544.51,-671.31"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="544.12,-673.02 549.41,-672.81 545.14,-669.67 544.12,-673.02"/>
+</g>
+
+<g id="node3" class="node">
+<title>llmanim.attention.qkv_projection.WeightMatrix</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="702,-648 545,-648 545,-629 702,-629 702,-648"/>
+<text text-anchor="middle" x="623.5" y="-636" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">qkv_projection.WeightMatrix</text>
+</g>
+
+<g id="edge20" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.qkv_projection.WeightMatrix</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M408.61,-352.06C411.73,-392.13 429.4,-547.82 519,-620.5 525.28,-625.59 532.48,-629.46 540.1,-632.37"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="539.6,-634.05 544.9,-634.07 540.76,-630.75 539.6,-634.05"/>
+</g>
+
+<g id="node4" class="node">
+<title>llmanim.attention.qkv_projection.QKVDisplay</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="698,-611 549,-611 549,-592 698,-592 698,-611"/>
+<text text-anchor="middle" x="623.5" y="-599" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">qkv_projection.QKVDisplay</text>
+</g>
+
+<g id="edge18" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.qkv_projection.QKVDisplay</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M409.24,-352.04C414.54,-388.74 438.86,-521.85 519,-583.5 526.38,-589.18 534.93,-593.3 543.89,-596.28"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="543.62,-598.02 548.91,-597.81 544.64,-594.68 543.62,-598.02"/>
+</g>
+
+<g id="node5" class="node">
+<title>llmanim.attention.qkv_projection.LinearLayerAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="710.5,-574 536.5,-574 536.5,-555 710.5,-555 710.5,-574"/>
+<text text-anchor="middle" x="623.5" y="-562" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">qkv_projection.LinearLayerAnim</text>
+</g>
+
+<g id="edge17" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.qkv_projection.LinearLayerAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M410.1,-352.17C417.86,-385.4 448.24,-495.73 519,-546.5 522.92,-549.31 527.13,-551.73 531.53,-553.82"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="531.1,-555.54 536.38,-555.95 532.51,-552.33 531.1,-555.54"/>
+</g>
+
+<g id="node6" class="node">
+<title>llmanim.attention.qkv_projection.ThreeProjectionLayout</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="724,-537 523,-537 523,-518 724,-518 724,-537"/>
+<text text-anchor="middle" x="623.5" y="-525" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">qkv_projection.ThreeProjectionLayout</text>
+</g>
+
+<g id="edge19" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.qkv_projection.ThreeProjectionLayout</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M411.23,-352.03C421.63,-381.11 457.19,-469.17 519,-509.5 522.68,-511.9 526.58,-514.01 530.63,-515.86"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="530.16,-517.56 535.45,-517.91 531.54,-514.34 530.16,-517.56"/>
+</g>
+
+<g id="node7" class="node">
+<title>llmanim.attention.attention_score.DotProductAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="711,-500 536,-500 536,-481 711,-481 711,-500"/>
+<text text-anchor="middle" x="623.5" y="-488" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_score.DotProductAnim</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_score.DotProductAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M413.17,-352.34C426.76,-377.13 466.15,-442.37 519,-472.5 523.46,-475.04 528.18,-477.24 533.07,-479.14"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="532.7,-480.87 538,-480.95 533.9,-477.59 532.7,-480.87"/>
+</g>
+
+<g id="node8" class="node">
+<title>llmanim.attention.attention_score.ScoreMatrix</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="700.5,-463 546.5,-463 546.5,-444 700.5,-444 700.5,-463"/>
+<text text-anchor="middle" x="623.5" y="-451" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_score.ScoreMatrix</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_score.ScoreMatrix</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M416.07,-352.01C432.98,-371.26 474.31,-414.74 519,-435.5 526.12,-438.81 533.78,-441.51 541.59,-443.72"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="541.18,-445.43 546.46,-445.04 542.09,-442.05 541.18,-445.43"/>
+</g>
+
+<g id="node9" class="node">
+<title>llmanim.attention.attention_score.ScalingAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="701.5,-426 545.5,-426 545.5,-407 701.5,-407 701.5,-426"/>
+<text text-anchor="middle" x="623.5" y="-414" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_score.ScalingAnim</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_score.ScalingAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M423.54,-352.21C444.44,-364.82 483.14,-386.63 519,-398.5 527.77,-401.4 537.13,-403.86 546.49,-405.94"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="546.13,-407.65 551.38,-406.99 546.86,-404.23 546.13,-407.65"/>
+</g>
+
+<g id="node10" class="node">
+<title>llmanim.attention.attention_score.CausalMask</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="701,-389 546,-389 546,-370 701,-370 701,-389"/>
+<text text-anchor="middle" x="623.5" y="-377" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_score.CausalMask</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_score.CausalMask</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M463.24,-352.03C493.4,-357.23 530.79,-363.68 561.77,-369.02"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="561.85,-370.81 567.08,-369.94 562.45,-367.37 561.85,-370.81"/>
+</g>
+
+<g id="node11" class="node">
+<title>llmanim.attention.attention_score.SoftmaxAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="704,-352 543,-352 543,-333 704,-333 704,-352"/>
+<text text-anchor="middle" x="623.5" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_score.SoftmaxAnim</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_score.SoftmaxAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M483.02,-342.5C500.69,-342.5 519.65,-342.5 537.71,-342.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="537.78,-344.25 542.78,-342.5 537.78,-340.75 537.78,-344.25"/>
+</g>
+
+<g id="node12" class="node">
+<title>llmanim.attention.attention_score.AttentionHeatmap</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="716,-315 531,-315 531,-296 716,-296 716,-315"/>
+<text text-anchor="middle" x="623.5" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_score.AttentionHeatmap</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_score.AttentionHeatmap</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M463.24,-332.97C493.4,-327.77 530.79,-321.32 561.77,-315.98"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="562.45,-317.63 567.08,-315.06 561.85,-314.19 562.45,-317.63"/>
+</g>
+
+<g id="node13" class="node">
+<title>llmanim.attention.attention_output.WeightedSumAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="720.5,-278 526.5,-278 526.5,-259 720.5,-259 720.5,-278"/>
+<text text-anchor="middle" x="623.5" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_output.WeightedSumAnim</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_output.WeightedSumAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M423.54,-332.79C444.44,-320.18 483.14,-298.37 519,-286.5 527.77,-283.6 537.13,-281.14 546.49,-279.06"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="546.86,-280.77 551.38,-278.01 546.13,-277.35 546.86,-280.77"/>
+</g>
+
+<g id="node14" class="node">
+<title>llmanim.attention.attention_output.AttentionOutputVector</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="728,-241 519,-241 519,-222 728,-222 728,-241"/>
+<text text-anchor="middle" x="623.5" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_output.AttentionOutputVector</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_output.AttentionOutputVector</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M416.07,-332.99C432.98,-313.74 474.31,-270.26 519,-249.5 524.87,-246.78 531.09,-244.46 537.47,-242.49"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="538.06,-244.14 542.37,-241.06 537.08,-240.78 538.06,-244.14"/>
+</g>
+
+<g id="node15" class="node">
+<title>llmanim.attention.attention_output.SingleHeadSummary</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="725,-204 522,-204 522,-185 725,-185 725,-204"/>
+<text text-anchor="middle" x="623.5" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_output.SingleHeadSummary</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.attention_output.SingleHeadSummary</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M413.17,-332.66C426.76,-307.87 466.15,-242.63 519,-212.5 523.46,-209.96 528.18,-207.76 533.07,-205.86"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="533.9,-207.41 538,-204.05 532.7,-204.13 533.9,-207.41"/>
+</g>
+
+<g id="node16" class="node">
+<title>llmanim.attention.multi_head.HeadSplitAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="697,-167 550,-167 550,-148 697,-148 697,-167"/>
+<text text-anchor="middle" x="623.5" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">multi_head.HeadSplitAnim</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.multi_head.HeadSplitAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M411.23,-332.97C421.63,-303.89 457.19,-215.83 519,-175.5 526.87,-170.36 535.76,-166.57 544.95,-163.78"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="545.44,-165.46 549.78,-162.41 544.49,-162.09 545.44,-165.46"/>
+</g>
+
+<g id="node17" class="node">
+<title>llmanim.attention.multi_head.MultiHeadGrid</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="696,-130 551,-130 551,-111 696,-111 696,-130"/>
+<text text-anchor="middle" x="623.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">multi_head.MultiHeadGrid</text>
+</g>
+
+<g id="edge14" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.multi_head.MultiHeadGrid</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M410.1,-332.83C417.86,-299.6 448.24,-189.27 519,-138.5 527.01,-132.75 536.26,-128.63 545.86,-125.7"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="546.57,-127.32 550.91,-124.27 545.62,-123.95 546.57,-127.32"/>
+</g>
+
+<g id="node18" class="node">
+<title>llmanim.attention.multi_head.HeadConcatAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="703,-93 544,-93 544,-74 703,-74 703,-93"/>
+<text text-anchor="middle" x="623.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">multi_head.HeadConcatAnim</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.multi_head.HeadConcatAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M409.24,-332.96C414.54,-296.26 438.86,-163.15 519,-101.5 524.99,-96.89 531.75,-93.3 538.88,-90.53"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="539.76,-92.07 543.87,-88.73 538.57,-88.78 539.76,-92.07"/>
+</g>
+
+<g id="node19" class="node">
+<title>llmanim.attention.multi_head.OutputProjectionAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="714.5,-56 532.5,-56 532.5,-37 714.5,-37 714.5,-56"/>
+<text text-anchor="middle" x="623.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">multi_head.OutputProjectionAnim</text>
+</g>
+
+<g id="edge15" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.multi_head.OutputProjectionAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M408.61,-332.94C411.73,-292.87 429.4,-137.18 519,-64.5 521.7,-62.31 524.56,-60.35 527.56,-58.6"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="528.8,-59.91 532.37,-56 527.14,-56.83 528.8,-59.91"/>
+</g>
+
+<g id="node20" class="node">
+<title>llmanim.attention.multi_head.HeadComparisonDisplay</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="721,-19 526,-19 526,0 721,0 721,-19"/>
+<text text-anchor="middle" x="623.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">multi_head.HeadComparisonDisplay</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>VGroup&#45;&gt;llmanim.attention.multi_head.HeadComparisonDisplay</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M408.12,-332.9C409.22,-289.64 419.84,-111.38 519,-27.5 521.56,-25.34 524.28,-23.39 527.14,-21.64"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="528.23,-23.03 531.72,-19.05 526.51,-19.99 528.23,-23.03"/>
+</g>
+
+<g id="node21" class="node">
+<title>VMobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="295,-352 134,-352 134,-333 295,-333 295,-352"/>
+<text text-anchor="middle" x="214.5" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VMobject</text>
+</g>
+
+<g id="edge21" class="edge">
+<title>VMobject&#45;&gt;VGroup</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M295.19,-342.5C305.26,-342.5 315.57,-342.5 325.65,-342.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="325.9,-344.25 330.9,-342.5 325.9,-340.75 325.9,-344.25"/>
+</g>
+
+<g id="node22" class="node">
+<title>Mobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="98,-352 0,-352 0,-333 98,-333 98,-352"/>
+<text text-anchor="middle" x="49" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">mobject.Mobject</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>Mobject&#45;&gt;VMobject</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M98.17,-342.5C107.8,-342.5 118.19,-342.5 128.64,-342.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="128.78,-344.25 133.78,-342.5 128.78,-340.75 128.78,-344.25"/>
+</g>
+</g>
+</svg>

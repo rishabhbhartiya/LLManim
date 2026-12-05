@@ -18,77 +18,93 @@ Minimal scenes
            self.play(sm.set_temperature(0.5))
            self.wait()
 
-Video gallery
--------------
+Gallery
+-------
 
-Five complete videos live in ``examples/``. Clone the repo to run them; they are not installed with ``pip``.
+Five complete video scripts live in ``examples/``. Clone the repository to run them;
+they are not installed with ``pip``.
 
 .. code-block:: bash
 
-   git clone https://github.com/rishabhbhartiya/LLManim.git && cd LLManim
-   manim -pql examples/01_what_is_a_token.py WhatIsAToken      # preview
-   manim -pqh examples/05_full_forward_pass.py FullForwardPass  # 1080p
-   manim -pqk examples/05_full_forward_pass.py FullForwardPass  # 4K
+   git clone https://github.com/rishabhbhartiya/LLManim.git
+   cd LLManim
 
-.. grid:: 1 1 2 2
-   :gutter: 3
+Video 1: What is a Token?
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   .. grid-item-card:: 1. What is a Token?
-      :footer: ``manim -pql examples/01_what_is_a_token.py WhatIsAToken``
+.. image:: https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/WhatIsAToken.gif
+   :alt: What is a Token?
+   :width: 100%
 
-      .. raw:: html
+``manim -pql examples/01_what_is_a_token.py WhatIsAToken``
 
-         <figure class="ll-vid"><img loading="lazy" src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/WhatIsAToken.gif" alt="What is a Token?"><figcaption>What is a Token?</figcaption></figure>
+Video 2: Token Embeddings
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
-      Tokenization basics: text becomes tokens, tokens become IDs.
+.. image:: https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/TokenEmbeddings.gif
+   :alt: Token Embeddings
+   :width: 100%
 
-      `View script <https://github.com/rishabhbhartiya/LLManim/blob/main/examples/01_what_is_a_token.py>`_
+``manim -pql examples/02_token_embeddings.py TokenEmbeddings``
 
-   .. grid-item-card:: 2. Token Embeddings
-      :footer: ``manim -pql examples/02_token_embeddings.py TokenEmbeddings``
+Video 3: Attention Mechanism
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-      .. raw:: html
+.. image:: https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/AttentionMechanism.gif
+   :alt: Attention Mechanism
+   :width: 100%
 
-         <figure class="ll-vid"><img loading="lazy" src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/TokenEmbeddings.gif" alt="Token Embeddings"><figcaption>Token Embeddings</figcaption></figure>
+``manim -pql examples/03_attention_mechanism.py AttentionMechanism``
 
-      Embedding lookup: how an ID turns into a vector.
+Video 4: Multi-Head Attention
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-      `View script <https://github.com/rishabhbhartiya/LLManim/blob/main/examples/02_token_embeddings.py>`_
+.. image:: https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/MultiHeadAttention.gif
+   :alt: Multi-Head Attention
+   :width: 100%
 
-   .. grid-item-card:: 3. Attention Mechanism
-      :footer: ``manim -pql examples/03_attention_mechanism.py AttentionMechanism``
+``manim -pql examples/04_multi_head_attention.py MultiHeadAttention``
 
-      .. raw:: html
+Video 5: Full Forward Pass
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-         <figure class="ll-vid"><img loading="lazy" src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/AttentionMechanism.gif" alt="Attention Mechanism"><figcaption>Attention Mechanism</figcaption></figure>
+.. image:: https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/FullForwardPass.gif
+   :alt: Full Forward Pass
+   :width: 100%
 
-      Q, K, V, scores and softmax, step by step.
+``manim -pql examples/05_full_forward_pass.py FullForwardPass``
 
-      `View script <https://github.com/rishabhbhartiya/LLManim/blob/main/examples/03_attention_mechanism.py>`_
+Spec videos (no code)
+-----------------------
 
-   .. grid-item-card:: 4. Multi-Head Attention
-      :footer: ``manim -pql examples/04_multi_head_attention.py MultiHeadAttention``
+Describe a video as YAML and render it with the ``llmanim`` command. This is the bundled
+``attention.yaml`` starter:
 
-      .. raw:: html
+.. code-block:: bash
 
-         <figure class="ll-vid"><img loading="lazy" src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/MultiHeadAttention.gif" alt="Multi-Head Attention"><figcaption>Multi-Head Attention</figcaption></figure>
+   llmanim init attention -o attention.yaml
+   llmanim render attention.yaml -q h
 
-      Several heads attending in parallel, then concatenated.
+.. code-block:: yaml
 
-      `View script <https://github.com/rishabhbhartiya/LLManim/blob/main/examples/04_multi_head_attention.py>`_
+   title: How attention works
+   format: landscape        # landscape | vertical | square
+   scenes:
+     - type: title
+       text: How Attention Works
+       subtitle: Why transformers can look at every word at once
+       narration: Attention is the idea that lets a language model decide which words matter for each other.
 
-   .. grid-item-card:: 5. Full Forward Pass
-      :footer: ``manim -pql examples/05_full_forward_pass.py FullForwardPass``
+     - type: tokens
+       heading: First, text becomes tokens
+       tokens: [the, animal, didn't, cross, the, street, because, it, was, tired]
+       highlight: [7]
 
-      .. raw:: html
+     - type: sampling
+       heading: Then the model picks the next word
+       tokens: [Paris, London, Rome, pizza, cat]
+       logits: [4.0, 2.6, 2.3, 0.4, -1.0]
+       temperature: [1.0, 0.4, 2.0]
+       top_k: 3
 
-         <figure class="ll-vid"><img loading="lazy" src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/FullForwardPass.gif" alt="Full Forward Pass"><figcaption>Full Forward Pass</figcaption></figure>
-
-      Everything together: tokens in, next-token probabilities out.
-
-      `View script <https://github.com/rishabhbhartiya/LLManim/blob/main/examples/05_full_forward_pass.py>`_
-
-Video production workflow
--------------------------
-
-Plan → Import → Sketch → Code → Render → Voiceover → Edit.
+Other starter specs: ``stats``, ``llm`` and ``interp`` (``llmanim init <name>``).

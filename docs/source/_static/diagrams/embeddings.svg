@@ -1,0 +1,156 @@
+<svg width="576pt" height="282pt"
+ viewBox="0.00 0.00 576.00 281.74" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.78 0.78) rotate(0) translate(4 356)">
+<title>inheritance</title>
+
+<g id="node1" class="node">
+<title>llmanim.embeddings.embedding_lookup.EmbeddingMatrix</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="722.5,-352 524.5,-352 524.5,-333 722.5,-333 722.5,-352"/>
+<text text-anchor="middle" x="623.5" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">embedding_lookup.EmbeddingMatrix</text>
+</g>
+
+<g id="node2" class="node">
+<title>VGroup</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="483,-185 331,-185 331,-166 483,-166 483,-185"/>
+<text text-anchor="middle" x="407" y="-173" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VGroup</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.embedding_lookup.EmbeddingMatrix</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M412.04,-185.15C423.93,-212.22 461.57,-289.18 519,-324.5 523.05,-326.99 527.35,-329.16 531.8,-331.05"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="531.4,-332.77 536.69,-332.99 532.69,-329.52 531.4,-332.77"/>
+</g>
+
+<g id="node3" class="node">
+<title>llmanim.embeddings.embedding_lookup.TokenToVectorAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="726.5,-315 520.5,-315 520.5,-296 726.5,-296 726.5,-315"/>
+<text text-anchor="middle" x="623.5" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">embedding_lookup.TokenToVectorAnim</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.embedding_lookup.TokenToVectorAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M414.41,-185.26C429.61,-207.52 470.22,-262.04 519,-287.5 524.01,-290.12 529.33,-292.36 534.81,-294.29"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="534.58,-296.06 539.87,-295.97 535.68,-292.74 534.58,-296.06"/>
+</g>
+
+<g id="node4" class="node">
+<title>llmanim.embeddings.embedding_lookup.VectorDisplay</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="713,-278 534,-278 534,-259 713,-259 713,-278"/>
+<text text-anchor="middle" x="623.5" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">embedding_lookup.VectorDisplay</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.embedding_lookup.VectorDisplay</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M418.75,-185.1C437.59,-201.37 478.45,-234.15 519,-250.5 525.94,-253.3 533.32,-255.66 540.81,-257.66"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="540.73,-259.44 546.01,-258.98 541.59,-256.05 540.73,-259.44"/>
+</g>
+
+<g id="node5" class="node">
+<title>llmanim.embeddings.embedding_lookup.VectorSpaceViz</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="717,-241 530,-241 530,-222 717,-222 717,-241"/>
+<text text-anchor="middle" x="623.5" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">embedding_lookup.VectorSpaceViz</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.embedding_lookup.VectorSpaceViz</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M432.35,-185.08C454.62,-193.54 488.62,-205.71 519,-213.5 530.05,-216.33 541.88,-218.86 553.46,-221.05"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="553.16,-222.78 558.39,-221.98 553.8,-219.34 553.16,-222.78"/>
+</g>
+
+<g id="node6" class="node">
+<title>llmanim.embeddings.embedding_lookup.EmbeddingAddition</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="727,-204 520,-204 520,-185 727,-185 727,-204"/>
+<text text-anchor="middle" x="623.5" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">embedding_lookup.EmbeddingAddition</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.embedding_lookup.EmbeddingAddition</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M483.02,-182.15C493.3,-183.06 504.01,-184 514.73,-184.95"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="514.86,-186.72 520,-185.42 515.17,-183.24 514.86,-186.72"/>
+</g>
+
+<g id="node7" class="node">
+<title>llmanim.embeddings.positional_encoding.SineWaveDisplay</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="724.5,-167 522.5,-167 522.5,-148 724.5,-148 724.5,-167"/>
+<text text-anchor="middle" x="623.5" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">positional_encoding.SineWaveDisplay</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.positional_encoding.SineWaveDisplay</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M483.02,-169.2C494.02,-168.28 505.52,-167.32 516.99,-166.35"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="517.43,-168.07 522.26,-165.91 517.13,-164.59 517.43,-168.07"/>
+</g>
+
+<g id="node8" class="node">
+<title>llmanim.embeddings.positional_encoding.PEMatrix</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="704,-130 543,-130 543,-111 704,-111 704,-130"/>
+<text text-anchor="middle" x="623.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">positional_encoding.PEMatrix</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.positional_encoding.PEMatrix</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M433.25,-165.88C455.54,-157.68 489.06,-146.05 519,-138.5 530.22,-135.67 542.23,-133.14 553.96,-130.93"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="554.37,-132.64 558.96,-130 553.73,-129.19 554.37,-132.64"/>
+</g>
+
+<g id="node9" class="node">
+<title>llmanim.embeddings.positional_encoding.PositionBadges</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="719.5,-93 527.5,-93 527.5,-74 719.5,-74 719.5,-93"/>
+<text text-anchor="middle" x="623.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">positional_encoding.PositionBadges</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.positional_encoding.PositionBadges</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M419.08,-165.77C438.09,-149.65 478.78,-117.57 519,-101.5 526.02,-98.7 533.48,-96.33 541.05,-94.33"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="541.88,-95.92 546.3,-93 541.03,-92.53 541.88,-95.92"/>
+</g>
+
+<g id="node10" class="node">
+<title>llmanim.embeddings.positional_encoding.PEAdditionAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="721,-56 526,-56 526,-37 721,-37 721,-56"/>
+<text text-anchor="middle" x="623.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">positional_encoding.PEAdditionAnim</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.positional_encoding.PEAdditionAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M414.44,-165.83C429.68,-143.77 470.38,-89.74 519,-64.5 524.02,-61.89 529.34,-59.66 534.82,-57.73"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="535.69,-59.29 539.89,-56.06 534.59,-55.97 535.69,-59.29"/>
+</g>
+
+<g id="node11" class="node">
+<title>llmanim.embeddings.positional_encoding.RoPERotationAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="728,-19 519,-19 519,0 728,0 728,-19"/>
+<text text-anchor="middle" x="623.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">positional_encoding.RoPERotationAnim</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>VGroup&#45;&gt;llmanim.embeddings.positional_encoding.RoPERotationAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M412.06,-165.91C424,-139.02 461.76,-62.57 519,-27.5 523.05,-25.02 527.36,-22.85 531.81,-20.97"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="532.7,-22.5 536.71,-19.03 531.41,-19.24 532.7,-22.5"/>
+</g>
+
+<g id="node12" class="node">
+<title>VMobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="295,-185 134,-185 134,-166 295,-166 295,-185"/>
+<text text-anchor="middle" x="214.5" y="-173" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VMobject</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>VMobject&#45;&gt;VGroup</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M295.19,-175.5C305.26,-175.5 315.57,-175.5 325.65,-175.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="325.9,-177.25 330.9,-175.5 325.9,-173.75 325.9,-177.25"/>
+</g>
+
+<g id="node13" class="node">
+<title>Mobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="98,-185 0,-185 0,-166 98,-166 98,-185"/>
+<text text-anchor="middle" x="49" y="-173" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">mobject.Mobject</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>Mobject&#45;&gt;VMobject</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M98.17,-175.5C107.8,-175.5 118.19,-175.5 128.64,-175.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="128.78,-177.25 133.78,-175.5 128.78,-173.75 128.78,-177.25"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,108 @@
+<svg width="310pt" height="286pt"
+ viewBox="0.00 0.00 310.00 286.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 282)">
+<title>inheritance</title>
+
+<g id="node1" class="node">
+<title>llmanim.attention.attention_output.DemoScene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="287,-278 128,-278 128,-259 287,-259 287,-278"/>
+<text text-anchor="middle" x="207.5" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_output.DemoScene</text>
+</g>
+
+<g id="node2" class="node">
+<title>Scene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="77,-148 0,-148 0,-129 77,-129 77,-148"/>
+<text text-anchor="middle" x="38.5" y="-136" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">scene.Scene</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>Scene&#45;&gt;llmanim.attention.attention_output.DemoScene</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M42.84,-148.19C51,-170.28 74.16,-224.49 113,-250.5 116.65,-252.95 120.56,-255.08 124.62,-256.94"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="124.17,-258.65 129.45,-258.99 125.54,-255.42 124.17,-258.65"/>
+</g>
+
+<g id="node3" class="node">
+<title>llmanim.attention.attention_score.DemoScene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="284.5,-241 130.5,-241 130.5,-222 284.5,-222 284.5,-241"/>
+<text text-anchor="middle" x="207.5" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">attention_score.DemoScene</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>Scene&#45;&gt;llmanim.attention.attention_score.DemoScene</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M45.91,-148.13C57.32,-164.44 82.8,-197.28 113,-213.5 117.91,-216.13 123.14,-218.39 128.53,-220.31"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="128.22,-222.06 133.52,-221.99 129.34,-218.74 128.22,-222.06"/>
+</g>
+
+<g id="node4" class="node">
+<title>llmanim.attention.multi_head.DemoScene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="274,-204 141,-204 141,-185 274,-185 274,-204"/>
+<text text-anchor="middle" x="207.5" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">multi_head.DemoScene</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>Scene&#45;&gt;llmanim.attention.multi_head.DemoScene</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M54.69,-148.01C69.16,-156.66 91.83,-169.16 113,-176.5 121.02,-179.28 129.58,-181.67 138.15,-183.71"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="138.21,-185.52 143.48,-184.94 139,-182.11 138.21,-185.52"/>
+</g>
+
+<g id="node5" class="node">
+<title>llmanim.attention.qkv_projection.DemoQKV</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="278.5,-167 136.5,-167 136.5,-148 278.5,-148 278.5,-167"/>
+<text text-anchor="middle" x="207.5" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">qkv_projection.DemoQKV</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>Scene&#45;&gt;llmanim.attention.qkv_projection.DemoQKV</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M77.39,-142.81C93.32,-144.62 112.43,-146.8 131.01,-148.91"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="131.07,-150.68 136.23,-149.51 131.46,-147.2 131.07,-150.68"/>
+</g>
+
+<g id="node6" class="node">
+<title>llmanim.base.animations.AnimationsDemoScene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="301.5,-130 113.5,-130 113.5,-111 301.5,-111 301.5,-130"/>
+<text text-anchor="middle" x="207.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">animations.AnimationsDemoScene</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>Scene&#45;&gt;llmanim.base.animations.AnimationsDemoScene</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M77.39,-134.42C88.27,-133.24 100.63,-131.91 113.3,-130.55"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="113.57,-132.28 118.35,-130 113.2,-128.8 113.57,-132.28"/>
+</g>
+
+<g id="node7" class="node">
+<title>llmanim.base.shapes.DemoScene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="264,-93 151,-93 151,-74 264,-74 264,-93"/>
+<text text-anchor="middle" x="207.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">shapes.DemoScene</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>Scene&#45;&gt;llmanim.base.shapes.DemoScene</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M55.91,-128.95C70.48,-120.84 92.55,-109.46 113,-102.5 123.47,-98.94 134.84,-95.94 145.93,-93.46"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="146.49,-95.13 151,-92.35 145.74,-91.71 146.49,-95.13"/>
+</g>
+
+<g id="node8" class="node">
+<title>llmanim.spec.runtime.SpecScene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="262.5,-56 152.5,-56 152.5,-37 262.5,-37 262.5,-56"/>
+<text text-anchor="middle" x="207.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">runtime.SpecScene</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>Scene&#45;&gt;llmanim.spec.runtime.SpecScene</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M46.18,-128.91C57.8,-113 83.35,-81.36 113,-65.5 123.48,-59.89 135.43,-55.94 147.2,-53.15"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="147.74,-54.82 152.23,-52.02 146.97,-51.41 147.74,-54.82"/>
+</g>
+
+<g id="node9" class="node">
+<title>llmanim.tokenization.token_box.TokenizationDemoScene</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="302,-19 113,-19 113,0 302,0 302,-19"/>
+<text text-anchor="middle" x="207.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.TokenizationDemoScene</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>Scene&#45;&gt;llmanim.tokenization.token_box.TokenizationDemoScene</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M43.04,-128.69C51.45,-106.84 74.86,-54.1 113,-28.5 117.33,-25.59 122.01,-23.11 126.89,-21"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="127.85,-22.5 131.83,-19.01 126.54,-19.25 127.85,-22.5"/>
+</g>
+</g>
+</svg>

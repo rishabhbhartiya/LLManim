@@ -1,7 +1,4 @@
 sphinx>=7.2
-furo
-sphinx-design
-sphinx-copybutton
-sphinxcontrib-mermaid
-myst-parser
+sphinx-rtd-theme
 sphinx-autodoc-typehints
+myst-parser

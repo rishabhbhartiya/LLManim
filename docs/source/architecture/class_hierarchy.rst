@@ -1,97 +1,61 @@
 Class Hierarchy
 ===============
 
-LLManim components are Manim mobjects. Almost every class derives from
-``VGroup``, and every scene derives from ``Scene``. The diagrams below are
-generated from the source code, so they list the real classes.
-
-.. raw:: html
-
-   <div class="ll-legend">
-     <span><i class="v"></i>VGroup subclass</span>
-     <span><i class="c"></i>Scene subclass</span>
-     <span><i class="a"></i>plain or data class</span>
-     <span><i class="n"></i>Manim or stdlib base</span>
-     <span><i class="d"></i>private (leading underscore)</span>
-   </div>
+LLManim components are Manim mobjects. Nearly every class derives from ``VGroup``,
+and every scene derives from ``Scene``. The diagrams below are generated from the source code.
 
 Core Object Hierarchy
 ---------------------
 
-.. raw:: html
-   :file: ../_visuals/hier_core.html
+.. figure:: ../_static/diagrams/core.svg
+   :align: left
 
-Base Shapes
------------
+   Core LLManim hierarchy
 
-.. raw:: html
-   :file: ../_visuals/hier_base.html
+Tokenization Hierarchy
+----------------------
 
-.. dropdown:: Shape reference
+.. figure:: ../_static/diagrams/tokenization.svg
+   :align: left
 
-   .. raw:: html
-      :file: ../_visuals/tbl_base.html
+   Tokenization hierarchy
 
-Tokenization
-------------
+Embedding Hierarchy
+-------------------
 
-.. raw:: html
-   :file: ../_visuals/hier_token.html
+.. figure:: ../_static/diagrams/embeddings.svg
+   :align: left
 
-.. dropdown:: Class reference
+   Embedding hierarchy
 
-   .. raw:: html
-      :file: ../_visuals/tbl_token.html
+Attention Hierarchy
+-------------------
 
-Embeddings
-----------
+.. figure:: ../_static/diagrams/attention.svg
+   :align: left
 
-.. raw:: html
-   :file: ../_visuals/hier_embed.html
+   Attention hierarchy
 
-.. dropdown:: Class reference
+Block Hierarchy
+---------------
 
-   .. raw:: html
-      :file: ../_visuals/tbl_embed.html
+.. figure:: ../_static/diagrams/blocks.svg
+   :align: left
 
-Attention
----------
+   Transformer block and full model hierarchy
 
-.. raw:: html
-   :file: ../_visuals/hier_attn.html
+Feed-forward, Normalization and Output Hierarchy
+------------------------------------------------
 
-.. dropdown:: Class reference
+.. figure:: ../_static/diagrams/output.svg
+   :align: left
 
-   .. raw:: html
-      :file: ../_visuals/tbl_attn.html
+   Feed-forward, normalization and output hierarchy
 
-Blocks and Full Model
----------------------
+Scene Hierarchy
+---------------
 
-.. raw:: html
-   :file: ../_visuals/hier_blocks.html
+.. figure:: ../_static/diagrams/scenes.svg
+   :align: left
 
-.. dropdown:: Class reference
-
-   .. raw:: html
-      :file: ../_visuals/tbl_blocks.html
-
-Feed-forward, Normalization and Output
---------------------------------------
-
-.. raw:: html
-   :file: ../_visuals/hier_ffn.html
-
-.. dropdown:: Class reference
-
-   .. raw:: html
-      :file: ../_visuals/tbl_ffn.html
-
-Spec, CLI and Data Types
-------------------------
-
-The declarative layer is mostly functions. These are its classes: block
-definitions and parameters, the render result, the spec scene and the error type.
-
-.. raw:: html
-   :file: ../_visuals/hier_spec.html
+   Scene hierarchy

@@ -1,0 +1,180 @@
+<svg width="576pt" height="186pt"
+ viewBox="0.00 0.00 576.00 185.86" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.58 0.58) rotate(0) translate(4 319)">
+<title>inheritance</title>
+
+<g id="node1" class="node">
+<title>llmanim.blocks.transformer_block.SubLayerBox</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="723.5,-315 550.5,-315 550.5,-296 723.5,-296 723.5,-315"/>
+<text text-anchor="middle" x="637" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">transformer_block.SubLayerBox</text>
+</g>
+
+<g id="node2" class="node">
+<title>VGroup</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="483,-167 331,-167 331,-148 483,-148 483,-167"/>
+<text text-anchor="middle" x="407" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VGroup</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>VGroup&#45;&gt;llmanim.blocks.transformer_block.SubLayerBox</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M413.17,-167.29C426.77,-191.98 466.16,-256.9 519,-286.5 527.18,-291.08 536.15,-294.63 545.38,-297.38"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="544.94,-299.07 550.22,-298.74 545.88,-295.7 544.94,-299.07"/>
+</g>
+
+<g id="node3" class="node">
+<title>llmanim.blocks.transformer_block.ResidualStream</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="730,-278 544,-278 544,-259 730,-259 730,-278"/>
+<text text-anchor="middle" x="637" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">transformer_block.ResidualStream</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>VGroup&#45;&gt;llmanim.blocks.transformer_block.ResidualStream</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M416.33,-167.24C433.42,-186.5 474.57,-229.31 519,-249.5 525.93,-252.65 533.29,-255.28 540.83,-257.49"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="540.78,-259.29 546.06,-258.94 541.72,-255.92 540.78,-259.29"/>
+</g>
+
+<g id="node4" class="node">
+<title>llmanim.blocks.transformer_block.TransformerBlockDiagram</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="755,-241 519,-241 519,-222 755,-222 755,-241"/>
+<text text-anchor="middle" x="637" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">transformer_block.TransformerBlockDiagram</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>VGroup&#45;&gt;llmanim.blocks.transformer_block.TransformerBlockDiagram</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M423.54,-167.08C444.45,-179.52 483.16,-201 519,-212.5 529.45,-215.85 540.62,-218.63 551.77,-220.94"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="551.63,-222.69 556.88,-221.96 552.32,-219.26 551.63,-222.69"/>
+</g>
+
+<g id="node8" class="node">
+<title>llmanim.blocks.transformer_block.LayerStackAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="731,-204 543,-204 543,-185 731,-185 731,-204"/>
+<text text-anchor="middle" x="637" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">transformer_block.LayerStackAnim</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>VGroup&#45;&gt;llmanim.blocks.transformer_block.LayerStackAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M466.72,-167.03C498.9,-172.25 538.85,-178.73 571.85,-184.09"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="571.87,-185.87 577.09,-184.94 572.43,-182.41 571.87,-185.87"/>
+</g>
+
+<g id="node9" class="node">
+<title>llmanim.full_model.FullModelOverview</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="719.5,-167 554.5,-167 554.5,-148 719.5,-148 719.5,-167"/>
+<text text-anchor="middle" x="637" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">full_model.FullModelOverview</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>VGroup&#45;&gt;llmanim.full_model.FullModelOverview</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M483.29,-157.5C504.3,-157.5 527.31,-157.5 548.94,-157.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="549.12,-159.25 554.12,-157.5 549.12,-155.75 549.12,-159.25"/>
+</g>
+
+<g id="node10" class="node">
+<title>llmanim.full_model.EndToEndAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="708.5,-130 565.5,-130 565.5,-111 708.5,-111 708.5,-130"/>
+<text text-anchor="middle" x="637" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">full_model.EndToEndAnim</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>VGroup&#45;&gt;llmanim.full_model.EndToEndAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M462.45,-147.99C480.44,-144.9 500.57,-141.49 519,-138.5 534.81,-135.93 551.84,-133.26 567.88,-130.78"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="568.14,-132.51 572.82,-130.02 567.61,-129.05 568.14,-132.51"/>
+</g>
+
+<g id="node11" class="node">
+<title>llmanim.full_model.InferenceLoopAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="720,-93 554,-93 554,-74 720,-74 720,-93"/>
+<text text-anchor="middle" x="637" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">full_model.InferenceLoopAnim</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>VGroup&#45;&gt;llmanim.full_model.InferenceLoopAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M423.15,-147.91C443.92,-135.21 482.82,-113.09 519,-101.5 528.5,-98.46 538.61,-95.92 548.75,-93.81"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="549.17,-95.51 553.73,-92.8 548.48,-92.08 549.17,-95.51"/>
+</g>
+
+<g id="node12" class="node">
+<title>llmanim.full_model.ModelComparisonTable</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="729.5,-56 544.5,-56 544.5,-37 729.5,-37 729.5,-56"/>
+<text text-anchor="middle" x="637" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">full_model.ModelComparisonTable</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>VGroup&#45;&gt;llmanim.full_model.ModelComparisonTable</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M416.04,-147.92C432.89,-128.54 474.11,-84.82 519,-64.5 525.47,-61.57 532.32,-59.11 539.33,-57.04"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="539.87,-58.7 544.21,-55.66 538.92,-55.33 539.87,-58.7"/>
+</g>
+
+<g id="node13" class="node">
+<title>llmanim.full_model.ArchitectureSelector</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="722,-19 552,-19 552,0 722,0 722,-19"/>
+<text text-anchor="middle" x="637" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">full_model.ArchitectureSelector</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>VGroup&#45;&gt;llmanim.full_model.ArchitectureSelector</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M412.94,-147.97C426.26,-123.3 465.6,-57.26 519,-27.5 527.56,-22.73 536.99,-19.11 546.67,-16.38"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="547.37,-18.01 551.75,-15.04 546.47,-14.63 547.37,-18.01"/>
+</g>
+
+<g id="node5" class="node">
+<title>llmanim.blocks.transformer_block.EncoderBlockAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="992,-278 792,-278 792,-259 992,-259 992,-278"/>
+<text text-anchor="middle" x="892" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">transformer_block.EncoderBlockAnim</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>llmanim.blocks.transformer_block.TransformerBlockDiagram&#45;&gt;llmanim.blocks.transformer_block.EncoderBlockAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M703.15,-241.03C739.02,-246.27 783.56,-252.79 820.27,-258.16"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="820.43,-259.95 825.63,-258.94 820.93,-256.48 820.43,-259.95"/>
+</g>
+
+<g id="node6" class="node">
+<title>llmanim.blocks.transformer_block.DecoderBlockAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="993,-241 791,-241 791,-222 993,-222 993,-241"/>
+<text text-anchor="middle" x="892" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">transformer_block.DecoderBlockAnim</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>llmanim.blocks.transformer_block.TransformerBlockDiagram&#45;&gt;llmanim.blocks.transformer_block.DecoderBlockAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M755.24,-231.5C765.37,-231.5 775.57,-231.5 785.6,-231.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="785.82,-233.25 790.82,-231.5 785.82,-229.75 785.82,-233.25"/>
+</g>
+
+<g id="node7" class="node">
+<title>llmanim.blocks.transformer_block.GPTBlockAnim</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="982.5,-204 801.5,-204 801.5,-185 982.5,-185 982.5,-204"/>
+<text text-anchor="middle" x="892" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">transformer_block.GPTBlockAnim</text>
+</g>
+
+<g id="edge14" class="edge">
+<title>llmanim.blocks.transformer_block.TransformerBlockDiagram&#45;&gt;llmanim.blocks.transformer_block.GPTBlockAnim</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M703.15,-221.97C739.02,-216.73 783.56,-210.21 820.27,-204.84"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="820.93,-206.52 825.63,-204.06 820.43,-203.05 820.93,-206.52"/>
+</g>
+
+<g id="node14" class="node">
+<title>VMobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="295,-167 134,-167 134,-148 295,-148 295,-167"/>
+<text text-anchor="middle" x="214.5" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VMobject</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>VMobject&#45;&gt;VGroup</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M295.19,-157.5C305.26,-157.5 315.57,-157.5 325.65,-157.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="325.9,-159.25 330.9,-157.5 325.9,-155.75 325.9,-159.25"/>
+</g>
+
+<g id="node15" class="node">
+<title>Mobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="98,-167 0,-167 0,-148 98,-148 98,-167"/>
+<text text-anchor="middle" x="49" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">mobject.Mobject</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>Mobject&#45;&gt;VMobject</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M98.17,-157.5C107.8,-157.5 118.19,-157.5 128.64,-157.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="128.78,-159.25 133.78,-157.5 128.78,-155.75 128.78,-159.25"/>
+</g>
+</g>
+</svg>

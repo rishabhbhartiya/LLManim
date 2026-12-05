@@ -1,0 +1,144 @@
+<svg width="576pt" height="186pt"
+ viewBox="0.00 0.00 576.00 186.14" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.65 0.65) rotate(0) translate(4 282)">
+<title>inheritance</title>
+
+<g id="node1" class="node">
+<title>llmanim.tokenization.token_box.RawTextDisplay</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="678,-278 530,-278 530,-259 678,-259 678,-278"/>
+<text text-anchor="middle" x="604" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.RawTextDisplay</text>
+</g>
+
+<g id="node2" class="node">
+<title>VGroup</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="483,-148 331,-148 331,-129 483,-129 483,-148"/>
+<text text-anchor="middle" x="407" y="-136" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VGroup</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.RawTextDisplay</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M414.53,-148.01C429.96,-169.71 471.03,-223.05 519,-249.5 524.63,-252.61 530.75,-255.21 537.02,-257.38"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="536.55,-259.07 541.84,-258.96 537.64,-255.74 536.55,-259.07"/>
+</g>
+
+<g id="node3" class="node">
+<title>llmanim.tokenization.token_box.TokenBox</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="662,-241 546,-241 546,-222 662,-222 662,-241"/>
+<text text-anchor="middle" x="604" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.TokenBox</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.TokenBox</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M419.17,-148.01C438.32,-163.81 479.2,-195.43 519,-212.5 526.4,-215.67 534.4,-218.35 542.42,-220.6"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="542.13,-222.34 547.41,-221.95 543.04,-218.96 542.13,-222.34"/>
+</g>
+
+<g id="node5" class="node">
+<title>llmanim.tokenization.token_box.TokenRow</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="663.5,-204 544.5,-204 544.5,-185 663.5,-185 663.5,-204"/>
+<text text-anchor="middle" x="604" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.TokenRow</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.TokenRow</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M434.24,-148.07C456.59,-156.02 489.65,-167.31 519,-175.5 529.62,-178.46 541.08,-181.29 552.03,-183.82"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="551.75,-185.56 557.02,-184.96 552.53,-182.14 551.75,-185.56"/>
+</g>
+
+<g id="node6" class="node">
+<title>llmanim.tokenization.token_box.TokenSplitAnimation</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="689,-167 519,-167 519,-148 689,-148 689,-167"/>
+<text text-anchor="middle" x="604" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.TokenSplitAnimation</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.TokenSplitAnimation</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M483.11,-145.82C493.16,-146.8 503.55,-147.81 513.81,-148.81"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="513.69,-150.56 518.84,-149.3 514.03,-147.07 513.69,-150.56"/>
+</g>
+
+<g id="node7" class="node">
+<title>llmanim.tokenization.token_box.BPEStepDisplay</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="677.5,-130 530.5,-130 530.5,-111 677.5,-111 677.5,-130"/>
+<text text-anchor="middle" x="604" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.BPEStepDisplay</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.BPEStepDisplay</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M483.11,-131.57C496.97,-130.29 511.46,-128.95 525.39,-127.66"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="525.67,-129.4 530.49,-127.19 525.35,-125.91 525.67,-129.4"/>
+</g>
+
+<g id="node8" class="node">
+<title>llmanim.tokenization.token_box.VocabTable</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="666.5,-93 541.5,-93 541.5,-74 666.5,-74 666.5,-93"/>
+<text text-anchor="middle" x="604" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.VocabTable</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.VocabTable</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M434.21,-128.85C456.55,-120.85 489.61,-109.52 519,-101.5 528.64,-98.87 539,-96.38 549.03,-94.14"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="549.41,-95.85 553.92,-93.06 548.66,-92.43 549.41,-95.85"/>
+</g>
+
+<g id="node9" class="node">
+<title>llmanim.tokenization.token_box.ContextWindowBar</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="686,-56 522,-56 522,-37 686,-37 686,-56"/>
+<text text-anchor="middle" x="604" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.ContextWindowBar</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.ContextWindowBar</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M419.15,-128.94C438.26,-113.07 479.1,-81.35 519,-64.5 525.47,-61.77 532.41,-59.43 539.42,-57.43"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="539.92,-59.11 544.28,-56.11 539,-55.74 539.92,-59.11"/>
+</g>
+
+<g id="node10" class="node">
+<title>llmanim.tokenization.token_box.TokenIDMapping</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="679,-19 529,-19 529,0 679,0 679,-19"/>
+<text text-anchor="middle" x="604" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.TokenIDMapping</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>VGroup&#45;&gt;llmanim.tokenization.token_box.TokenIDMapping</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M414.51,-128.96C429.9,-107.18 470.88,-53.68 519,-27.5 523.81,-24.88 528.98,-22.64 534.29,-20.73"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="535.03,-22.33 539.21,-19.06 533.91,-19.01 535.03,-22.33"/>
+</g>
+
+<g id="node4" class="node">
+<title>llmanim.tokenization.token_box.SpecialTokenBox</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="877,-241 725,-241 725,-222 877,-222 877,-241"/>
+<text text-anchor="middle" x="801" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">token_box.SpecialTokenBox</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>llmanim.tokenization.token_box.TokenBox&#45;&gt;llmanim.tokenization.token_box.SpecialTokenBox</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M662.19,-231.5C680.06,-231.5 700.13,-231.5 719.3,-231.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="719.69,-233.25 724.69,-231.5 719.69,-229.75 719.69,-233.25"/>
+</g>
+
+<g id="node11" class="node">
+<title>VMobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="295,-148 134,-148 134,-129 295,-129 295,-148"/>
+<text text-anchor="middle" x="214.5" y="-136" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">vectorized_mobject.VMobject</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>VMobject&#45;&gt;VGroup</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M295.19,-138.5C305.26,-138.5 315.57,-138.5 325.65,-138.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="325.9,-140.25 330.9,-138.5 325.9,-136.75 325.9,-140.25"/>
+</g>
+
+<g id="node12" class="node">
+<title>Mobject</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="98,-148 0,-148 0,-129 98,-129 98,-148"/>
+<text text-anchor="middle" x="49" y="-136" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">mobject.Mobject</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>Mobject&#45;&gt;VMobject</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M98.17,-138.5C107.8,-138.5 118.19,-138.5 128.64,-138.5"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="128.78,-140.25 133.78,-138.5 128.78,-136.75 128.78,-140.25"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,159 @@
+<svg width="483pt" height="418pt"
+ viewBox="0.00 0.00 482.50 418.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 414)">
+<title>inheritance</title>
+
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="264,-410 97,-410 97,-388 264,-388 264,-410"/>
+<text text-anchor="middle" x="180.5" y="-396.5" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">spec (.yaml / .yml / .json / dict)</text>
+</g>
+
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="217,-363 144,-363 144,-333 217,-333 217,-363"/>
+<text text-anchor="middle" x="180.5" y="-351" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">load_spec()</text>
+<text text-anchor="middle" x="180.5" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">spec.io</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M180.5,-387.61C180.5,-382.08 180.5,-375.09 180.5,-368.59"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="182.25,-368.28 180.5,-363.28 178.75,-368.28 182.25,-368.28"/>
+</g>
+
+<g id="node3" class="node">
+<title>c</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="253.5,-308 107.5,-308 107.5,-278 253.5,-278 253.5,-308"/>
+<text text-anchor="middle" x="180.5" y="-296" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">validate_spec()</text>
+<text text-anchor="middle" x="180.5" y="-285" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">validate_block() per scene</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M180.5,-332.8C180.5,-326.86 180.5,-319.86 180.5,-313.45"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="182.25,-313.24 180.5,-308.24 178.75,-313.24 182.25,-313.24"/>
+</g>
+
+<g id="node4" class="node">
+<title>d</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="254.5,-253 174.5,-253 174.5,-223 254.5,-223 254.5,-253"/>
+<text text-anchor="middle" x="214.5" y="-241" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">preflight()</text>
+<text text-anchor="middle" x="214.5" y="-230" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">spec.registry</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>c&#45;&gt;d</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M189.61,-277.8C193.57,-271.62 198.27,-264.29 202.51,-257.68"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="204.14,-258.4 205.36,-253.24 201.19,-256.51 204.14,-258.4"/>
+</g>
+
+<g id="node5" class="node">
+<title>x</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="205.5,-198 87.5,-198 87.5,-168 205.5,-168 205.5,-198"/>
+<text text-anchor="middle" x="146.5" y="-186" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SpecError</text>
+<text text-anchor="middle" x="146.5" y="-175" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">every problem listed</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>c&#45;&gt;x</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M174.6,-277.68C171.69,-270.36 168.22,-261.27 165.5,-253 160,-236.29 154.77,-216.95 151.2,-203.01"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="152.88,-202.54 149.96,-198.13 149.49,-203.41 152.88,-202.54"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>d&#45;&gt;x</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M196.28,-222.8C187.89,-216.26 177.86,-208.45 169.01,-201.55"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="169.79,-199.94 164.77,-198.24 167.64,-202.7 169.79,-199.94"/>
+</g>
+
+<g id="node6" class="node">
+<title>e</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="303.5,-198 223.5,-198 223.5,-168 303.5,-168 303.5,-198"/>
+<text text-anchor="middle" x="263.5" y="-186" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">render()</text>
+<text text-anchor="middle" x="263.5" y="-175" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">spec.runtime</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>d&#45;&gt;e</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M227.63,-222.8C233.56,-216.38 240.64,-208.73 246.93,-201.92"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="248.22,-203.1 250.33,-198.24 245.65,-200.73 248.22,-203.1"/>
+</g>
+
+<g id="node7" class="node">
+<title>f</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="326,-143 201,-143 201,-121 326,-121 326,-143"/>
+<text text-anchor="middle" x="263.5" y="-129.5" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SpecScene.construct()</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>e&#45;&gt;f</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M263.5,-167.83C263.5,-161.64 263.5,-154.39 263.5,-148.1"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="265.25,-148.1 263.5,-143.1 261.75,-148.1 265.25,-148.1"/>
+</g>
+
+<g id="node8" class="node">
+<title>g</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="369,-96 158,-96 158,-66 369,-66 369,-96"/>
+<text text-anchor="middle" x="263.5" y="-84" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">run_block(i) for each scene</text>
+<text text-anchor="middle" x="263.5" y="-73" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">heading, narration, block.run(), fade out</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>f&#45;&gt;g</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M263.5,-120.61C263.5,-115.08 263.5,-108.09 263.5,-101.59"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="265.25,-101.28 263.5,-96.28 261.75,-101.28 265.25,-101.28"/>
+</g>
+
+<g id="node9" class="node">
+<title>r</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="167,-41 0,-41 0,0 167,0 167,-41"/>
+<text text-anchor="middle" x="83.5" y="-29" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">R.BLOCKS[type]</text>
+<text text-anchor="middle" x="83.5" y="-18" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">blocks_core, stats, assets, llm,</text>
+<text text-anchor="middle" x="83.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">code, interp, more</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>g&#45;&gt;r</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M215.46,-64.39C194.94,-57.72 170.68,-49.83 148.59,-42.65"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="215.09,-66.11 220.39,-65.99 216.17,-62.78 215.09,-66.11"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="148.91,-40.92 143.62,-41.04 147.83,-44.25 148.91,-40.92"/>
+</g>
+
+<g id="node10" class="node">
+<title>m</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="246,-31.5 185,-31.5 185,-9.5 246,-9.5 246,-31.5"/>
+<text text-anchor="middle" x="215.5" y="-18" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">title.mp4</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>g&#45;&gt;m</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M251.88,-65.84C244.44,-56.77 234.82,-45.04 227.34,-35.92"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="228.38,-34.44 223.85,-31.68 225.67,-36.66 228.38,-34.44"/>
+</g>
+
+<g id="node11" class="node">
+<title>s</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="358.5,-31.5 264.5,-31.5 264.5,-9.5 358.5,-9.5 358.5,-31.5"/>
+<text text-anchor="middle" x="311.5" y="-18" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">title.srt, title.txt</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>g&#45;&gt;s</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M275.12,-65.84C282.56,-56.77 292.18,-45.04 299.66,-35.92"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="301.33,-36.66 303.15,-31.68 298.62,-34.44 301.33,-36.66"/>
+</g>
+
+<g id="node12" class="node">
+<title>ch</title>
+<polygon fill="white" stroke="black" stroke-width="0.5" points="474.5,-31.5 376.5,-31.5 376.5,-9.5 474.5,-9.5 474.5,-31.5"/>
+<text text-anchor="middle" x="425.5" y="-18" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">title.chapters.txt</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>g&#45;&gt;ch</title>
+<path fill="none" stroke="black" stroke-width="0.5" d="M302.3,-65.99C329.97,-56 366.76,-42.71 392.91,-33.27"/>
+<polygon fill="black" stroke="black" stroke-width="0.5" points="393.56,-34.9 397.66,-31.55 392.37,-31.6 393.56,-34.9"/>
+</g>
+</g>
+</svg>

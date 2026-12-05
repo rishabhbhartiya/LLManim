@@ -1,47 +1,44 @@
 Execution Flow
 ==============
 
-There are three entry points, and they meet at the Manim renderer.
+Python scene
+------------
 
-Writing a scene in Python
--------------------------
+.. figure:: ../_static/diagrams/flow_scene.svg
+   :align: left
 
-You write a ``Scene``, build components from ``llmanim`` and animate them with the
-functions in ``llmanim.base.animations``.
+   Rendering a hand-written Manim scene
 
-.. raw:: html
-   :file: ../_visuals/flow_scene.html
+1. Subclass ``Scene`` and implement ``construct()``.
+2. Call ``apply_dark_theme(self)``, then build components from ``llmanim``.
+3. Animate with component methods or with the functions in ``llmanim.base.animations``.
+4. Render with ``manim -pql|-pqh|-pqk file.py SceneName``.
 
-Rendering a YAML or JSON spec
------------------------------
+YAML spec
+---------
 
-``llmanim render video.yaml`` validates the spec first, so a typo fails in
-milliseconds with every problem listed, not after a long render. Each scene entry
-is looked up in the block registry and run in order, and narration drives both the
-pacing and the subtitle files.
+.. figure:: ../_static/diagrams/flow_spec.svg
+   :align: left
 
-.. raw:: html
-   :file: ../_visuals/flow_spec.html
+   Rendering a YAML or JSON video spec
+
+``llmanim render video.yaml`` validates the whole spec first, so a mistake is reported
+with every problem listed before any rendering starts. Each scene entry is then looked up in
+the block registry and run in order; narration sets the pacing and produces the subtitle files.
 
 .. code-block:: python
 
-   from llmanim.spec import render, validate_spec, load_spec
+   from llmanim.spec import load_spec, validate_spec, render
 
    spec = load_spec("attention.yaml")
-   print(validate_spec(spec))          # list of problems, empty if valid
+   print(validate_spec(spec))              # list of problems, empty if valid
    result = render("attention.yaml", quality="h")
    print(result.video, result.srt)
 
-The ``llmanim`` command
------------------------
+Command line
+------------
 
-.. raw:: html
-   :file: ../_visuals/flow_cli.html
+.. figure:: ../_static/diagrams/flow_cli.svg
+   :align: left
 
-One forward pass
-----------------
-
-What the library animates, stage by stage.
-
-.. raw:: html
-   :file: ../_visuals/pipeline.html
+   The llmanim command
