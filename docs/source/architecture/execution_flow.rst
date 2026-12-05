@@ -1,6 +1,9 @@
 Execution Flow
 ==============
 
+.. raw:: html
+   :file: ../_visuals/pipeline.html
+
 .. mermaid::
 
    sequenceDiagram
@@ -26,8 +29,3 @@ Typical scene lifecycle
 3. **Compute**: demo data via ``make_attention_weights``, ``sinusoidal_pe``, ``softmax``.
 4. **Animate**: ``self.play(component.method())`` or ``self.play(function(...))``.
 5. **Render**: ``manim -pql|-pqh|-pqk file.py Scene``.
-
-Video production workflow
--------------------------
-
-Plan → Import → Sketch → Code → Render → Voiceover → Edit.
