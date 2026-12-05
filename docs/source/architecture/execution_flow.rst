@@ -1,31 +1,47 @@
 Execution Flow
 ==============
 
+There are three entry points, and they meet at the Manim renderer.
+
+Writing a scene in Python
+-------------------------
+
+You write a ``Scene``, build components from ``llmanim`` and animate them with the
+functions in ``llmanim.base.animations``.
+
 .. raw:: html
-   :file: ../_visuals/pipeline.html
+   :file: ../_visuals/flow_scene.html
 
-.. mermaid::
+Rendering a YAML or JSON spec
+-----------------------------
 
-   sequenceDiagram
-     participant U as Your Scene
-     participant S as llmanim.styles
-     participant B as llmanim.base
-     participant C as Components
-     participant M as Manim renderer
-     U->>B: apply_dark_theme(self)
-     B->>S: load colours / fonts
-     U->>C: build TokenRow, MatrixBox, ...
-     C->>B: use shapes + utils
-     U->>B: data_flow_arrow / highlight_sequence
-     B-->>U: (mobject, animation)
-     U->>M: self.play(animation)
-     M-->>U: frames → mp4 / gif
+``llmanim render video.yaml`` validates the spec first, so a typo fails in
+milliseconds with every problem listed, not after a long render. Each scene entry
+is looked up in the block registry and run in order, and narration drives both the
+pacing and the subtitle files.
 
-Typical scene lifecycle
+.. raw:: html
+   :file: ../_visuals/flow_spec.html
+
+.. code-block:: python
+
+   from llmanim.spec import render, validate_spec, load_spec
+
+   spec = load_spec("attention.yaml")
+   print(validate_spec(spec))          # list of problems, empty if valid
+   result = render("attention.yaml", quality="h")
+   print(result.video, result.srt)
+
+The ``llmanim`` command
 -----------------------
 
-1. **Theme**: ``apply_dark_theme(self)``.
-2. **Build**: instantiate components (``TokenRow``, ``MatrixBox``, ``VectorBar`` ...).
-3. **Compute**: demo data via ``make_attention_weights``, ``sinusoidal_pe``, ``softmax``.
-4. **Animate**: ``self.play(component.method())`` or ``self.play(function(...))``.
-5. **Render**: ``manim -pql|-pqh|-pqk file.py Scene``.
+.. raw:: html
+   :file: ../_visuals/flow_cli.html
+
+One forward pass
+----------------
+
+What the library animates, stage by stage.
+
+.. raw:: html
+   :file: ../_visuals/pipeline.html

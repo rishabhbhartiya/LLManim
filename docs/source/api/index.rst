@@ -28,7 +28,7 @@ API Reference
 
       QKV, scores, output, multi-head.
 
-   .. grid-item-card:: Blocks, FFN & Norm
+   .. grid-item-card:: Blocks, FFN and Norm
       :link: blocks
       :link-type: doc
 
@@ -39,6 +39,36 @@ API Reference
       :link-type: doc
 
       Logits and sampling.
+
+   .. grid-item-card:: Full Model
+      :link: model
+      :link-type: doc
+
+      Whole-model scenes.
+
+   .. grid-item-card:: Spec
+      :link: spec
+      :link-type: doc
+
+      YAML/JSON videos, registry, runtime.
+
+   .. grid-item-card:: Stats
+      :link: stats
+      :link-type: doc
+
+      Distribution numerics.
+
+   .. grid-item-card:: CLI
+      :link: cli
+      :link-type: doc
+
+      The ``llmanim`` command.
+
+   .. grid-item-card:: Hugging Face
+      :link: hf
+      :link-type: doc
+
+      Real-model attention and logit lens.
 
    .. grid-item-card:: Styles
       :link: styles
@@ -56,4 +86,9 @@ API Reference
    attention
    blocks
    output
+   model
+   spec
+   stats
+   cli
+   hf
    styles

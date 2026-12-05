@@ -6,8 +6,7 @@ LLManim
 .. raw:: html
 
    <div class="ll-hero">
-     <img class="only-light ll-wordmark" src="_static/logo-light.svg" alt="LLManim">
-     <img class="only-dark ll-wordmark" src="_static/logo-dark.svg" alt="LLManim">
+     <img class="ll-logo" src="_static/llmanim-logo.svg" alt="LLManim">
      <p class="ll-tag">Reusable Manim components for LLM &amp; Transformer explanation videos.</p>
      <div class="ll-cta">
        <a class="ll-btn primary" href="getting_started.html">Get started</a>
@@ -90,6 +89,37 @@ and sampling, and a complete forward pass.
          manim -pqh my_scene.py Hello    # 1080p
          manim -pqk my_scene.py Hello    # 4K
 
+   .. tab-item:: No code (YAML)
+
+      Describe the video as data and render it from the command line.
+
+      .. code-block:: bash
+
+         llmanim list                          # bundled demos
+         llmanim demo attention -q h           # render one at 1080p
+         llmanim init attention -o video.yaml  # starter spec
+         llmanim validate video.yaml           # check without rendering
+         llmanim render video.yaml -q h        # mp4 + .srt + transcript
+
+      .. code-block:: yaml
+
+         title: How attention works
+         format: landscape        # landscape | vertical | square
+         scenes:
+           - type: title
+             text: How Attention Works
+             narration: Attention lets a model decide which words matter for each other.
+           - type: tokens
+             heading: First, text becomes tokens
+             tokens: [the, animal, didn't, cross, the, street]
+             highlight: [1]
+           - type: sampling
+             heading: Then the model picks the next word
+             tokens: [Paris, London, Rome, pizza, cat]
+             logits: [4.0, 2.6, 2.3, 0.4, -1.0]
+             temperature: [1.0, 0.4, 2.0]
+             top_k: 3
+
 Watch it in action
 ------------------
 
@@ -144,7 +174,7 @@ Pipeline at a glance
 .. raw:: html
    :file: _visuals/pipeline.html
 
-Each stage maps to a sub-package of ``llmanim``; see :doc:`architecture/directory_structure`.
+Each stage maps to a sub-package of ``llmanim``; see :doc:`architecture/directory_structure` and :doc:`architecture/execution_flow`.
 
 See the maths
 -------------

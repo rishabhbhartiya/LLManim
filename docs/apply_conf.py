@@ -1,4 +1,4 @@
-"""Replace the '# ---- docs refresh' block at the end of docs/source/conf.py with the v2 block."""
+"""Replace the '# ---- docs refresh' block at the end of docs/source/conf.py with the v3 block."""
 import pathlib
 p = pathlib.Path(__file__).parent / "source" / "conf.py"
 s = p.read_text()
@@ -7,14 +7,13 @@ if marker in s:
     s = s[: s.index(marker)].rstrip() + "\n"
 s += '''
 
-# ---- docs refresh (v2): Furo + sphinx-design + mermaid, wordmark logo, 3-colour palette ----
+# ---- docs refresh (v3): Furo + sphinx-design, project logo, violet/cyan/amber palette ----
 extensions = list(dict.fromkeys(list(extensions) + [
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.viewcode",
     "sphinx_design",
     "sphinx_copybutton",
-    "sphinxcontrib.mermaid",
 ]))
 html_theme = "furo"
 html_title = "LLManim"
@@ -22,8 +21,8 @@ html_favicon = "_static/favicon.svg"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 html_theme_options = {
-    "light_logo": "logo-light.svg",
-    "dark_logo": "logo-dark.svg",
+    "light_logo": "llmanim-logo.svg",
+    "dark_logo": "llmanim-logo.svg",
     "sidebar_hide_name": True,
     "source_repository": "https://github.com/rishabhbhartiya/LLManim",
     "source_branch": "main",
