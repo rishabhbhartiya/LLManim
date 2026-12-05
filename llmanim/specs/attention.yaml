@@ -1,0 +1,46 @@
+# A short narrated explainer on attention. Render with:  llmanim render attention.yaml
+title: How attention works
+format: landscape        # landscape | vertical | square
+scenes:
+  - type: title
+    text: How Attention Works
+    subtitle: Why transformers can look at every word at once
+    narration: Attention is the idea that lets a language model decide which words matter for each other.
+
+  - type: tokens
+    heading: First, text becomes tokens
+    tokens: [the, animal, didn't, cross, the, street, because, it, was, tired]
+    highlight: [7]
+    narration: The model reads tokens, not words. Here, the token it needs to understand is the word it.
+
+  - type: attention
+    heading: Who does "it" look at?
+    tokens: [the, animal, didn't, cross, it]
+    weights:
+      - [1.00, 0.00, 0.00, 0.00, 0.00]
+      - [0.30, 0.70, 0.00, 0.00, 0.00]
+      - [0.10, 0.50, 0.40, 0.00, 0.00]
+      - [0.10, 0.30, 0.20, 0.40, 0.00]
+      - [0.05, 0.80, 0.05, 0.02, 0.08]
+    query: 4
+    narration: Each row shows where one token looks. The word it puts most of its attention on animal, so the model can tell what it refers to.
+
+  - type: equation
+    heading: The formula
+    latex: "\\text{Attention}(Q,K,V)=\\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V"
+    narration: Mathematically, attention compares queries with keys, turns the scores into weights with softmax, and uses them to mix the values.
+
+  - type: sampling
+    heading: Then the model picks the next word
+    tokens: [Paris, London, Rome, pizza, cat]
+    logits: [4.0, 2.6, 2.3, 0.4, -1.0]
+    temperature: [1.0, 0.4, 2.0]
+    top_k: 3
+    narration: Finally, temperature and top-k reshape the probabilities before one word is sampled.
+
+  - type: bullets
+    heading: Takeaways
+    items:
+      - Every token can look at every other token
+      - Weights say how much each one matters
+      - Stacked layers build meaning step by step

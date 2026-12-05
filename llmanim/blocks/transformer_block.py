@@ -166,9 +166,12 @@ class SubLayerBox(VGroup):
                           .set_color(WHITE) \
                           .move_to(self._rect.get_center())
 
+        # Animating the rectangle (activate / highlight) can move it above the label in the draw order,
+        # and its 82%-opaque fill then hides ~80% of the text. An explicit z-index keeps the label on top.
+        self._label.set_z_index(self._rect.z_index + 1)
         self.add(self._rect, self._label)
         self.kind       = kind
-        self.fill_color = fill_color
+        self.box_color  = fill_color   # NOT self.fill_color: that is a Manim property that recolours every child
 
     # ── geometry helpers ─────────────────────────────────────────────────────
 
@@ -470,9 +473,12 @@ class TransformerBlockDiagram(VGroup):
             *[skip.appear(run_time * 0.4) for skip in self._skips],
             lag_ratio=0.3, run_time=run_time * 0.3,
         )
+        # The brace + "Transformer Block (STYLE)" label is part of the diagram's bounding box, so it
+        # must be revealed too - otherwise it stays invisible and drags the visible diagram off-centre.
+        extras = [FadeIn(self._brace_group)] if getattr(self, "_brace_group", None) is not None else []
         return Succession(
             box_anim,
-            AnimationGroup(arr_anim, FadeIn(self._io_group), lag_ratio=0.0),
+            AnimationGroup(arr_anim, FadeIn(self._io_group), *extras, lag_ratio=0.0),
             skip_anim,
         )
 

@@ -25,7 +25,7 @@ Usage
 from __future__ import annotations
 
 from manim import (
-    VGroup, Rectangle, Text, MathTex, Tex,
+    VGroup, Rectangle, RoundedRectangle, Text, MathTex, Tex,
     Arrow, CurvedArrow, Line, Dot, Axes,
     Scene, Animation, AnimationGroup, Succession,
     FadeIn, FadeOut, Create, Write,
@@ -178,7 +178,7 @@ class EmbeddingMatrix(VGroup):
         label_vocab.scale(LABEL_SCALE).set_color(LIGHT_GRAY)
 
         brace_d      = Brace(self, UP, buff=0.1)
-        label_d      = brace_d.get_text(f"d_model ({d_model})")
+        label_d      = brace_d.get_tex(rf"d_{{\mathrm{{model}}}}\ ({d_model})")
         label_d.scale(LABEL_SCALE).set_color(LIGHT_GRAY)
 
         self._brace_group = VGroup(brace_vocab, label_vocab, brace_d, label_d)
@@ -720,7 +720,7 @@ class EmbeddingAddition(VGroup):
 
 def _make_token_box(text: str, token_id: int) -> VGroup:
     """Lightweight token box for use inside this module."""
-    rect = Rectangle(
+    rect = RoundedRectangle(
         width=1.2, height=0.6,
         fill_color=COLORS["token"], fill_opacity=0.85,
         stroke_color=WHITE, stroke_width=1.2,

@@ -5,7 +5,12 @@ sys.path.insert(0, os.path.abspath('../..'))
 project = 'LLManim'
 copyright = '2026, Rishabh Bhartiya'
 author = 'Rishabh Bhartiya'
-release = '0.1.2'
+try:  # single source of truth: the version in pyproject.toml
+    from importlib.metadata import version as _version
+    release = _version('llmanim')
+except Exception:  # pragma: no cover - building docs from an uninstalled tree
+    release = '0.0.0'
+version = '.'.join(release.split('.')[:2])
 
 extensions = [
     'sphinx.ext.autodoc',

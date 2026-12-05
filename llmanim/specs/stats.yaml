@@ -1,0 +1,51 @@
+# A narrated statistics tour. Render with:  llmanim render stats.yaml
+title: Statistics in motion
+scenes:
+  - type: title
+    text: Statistics in Motion
+    subtitle: Distributions, sampling, and inference
+    narration: Let's build intuition for the core ideas of statistics, one animation at a time.
+
+  - type: distribution
+    heading: Spread changes the shape
+    kind: normal
+    params: {mu: 0, sigma: 1}
+    sweep: {param: sigma, values: [1, 0.5, 2]}
+    shade: {lo: -1, hi: 1}
+    narration: The normal distribution is described by its mean and its spread. Shrink the standard deviation and the curve gets tall and narrow.
+
+  - type: clt
+    heading: The central limit theorem
+    source: exponential
+    params: {rate: 1}
+    n: [1, 3, 10, 40]
+    narration: Even when the source is heavily skewed, averages of larger samples settle into a bell curve.
+
+  - type: confidence_interval
+    heading: What 90 percent confidence means
+    mu: 50
+    sd: 10
+    n: 25
+    level: 0.9
+    repeats: 30
+    narration: If we repeat the study many times, about nine in ten of the intervals capture the true mean.
+
+  - type: hypothesis_test
+    heading: Is it significant?
+    statistic: 2.3
+    test: z
+    alpha: 0.05
+    tail: two
+    narration: When the observed statistic lands in the rejection region, the p-value falls below alpha and we reject the null hypothesis.
+
+  - type: regression
+    heading: Fitting a line
+    generate: {n: 30, slope: 1.5, intercept: 2, noise: 2, seed: 4}
+    x_label: hours studied
+    y_label: score
+    narration: Least squares finds the line that makes the squared residuals as small as possible.
+
+  - type: bayes_update
+    heading: Updating beliefs
+    generate: {n: 20, p: 0.7, seed: 2}
+    narration: Bayesian inference starts from a prior and sharpens it with every observation.

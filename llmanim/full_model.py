@@ -935,7 +935,7 @@ class InferenceLoopAnim(VGroup):
         new_counter = _txt(
             f"Generating token {step_idx + 1} / {len(self._generated)} …",
             COLORS["highlight"], scale=LABEL_SCALE,
-        ).move_to(self._counter.get_center())
+        ).next_to(self._fwd_box, DOWN, buff=0.30)   # an empty Text has no usable centre
 
         fwd_flash = AnimationGroup(
             Flash(self._fwd_box._rect, color=COLORS["attention"],
@@ -1049,10 +1049,13 @@ class ModelComparisonTable(VGroup):
 
         # ── header row ────────────────────────────────────────────────────────
         header = VGroup()
+        # the first column holds model names ("LLaMA-3 8B"), which need more room than numbers
+        widths = [col_width * 1.75] + [col_width] * (n_cols - 1)
+        xs = [sum(widths[:i]) + widths[i] / 2 for i in range(n_cols)]
         for c_idx, col_name in enumerate(self._COLUMNS):
             cell = self._make_cell(col_name, DARK_GRAY, self._COL_COLORS[c_idx],
-                                   col_width, row_height, bold=True)
-            cell.move_to(_np.array([c_idx * col_width, 0, 0]))
+                                   widths[c_idx], row_height, bold=True)
+            cell.move_to(_np.array([xs[c_idx], 0, 0]))
             header.add(cell)
             self._header_cells.append(cell)
         self.add(header)
@@ -1067,8 +1070,8 @@ class ModelComparisonTable(VGroup):
                 val   = str(model.get(key, "—"))
                 color = self._COL_COLORS[c_idx] if c_idx == 0 else LIGHT_GRAY
                 bg    = DARK_GRAY if r_idx % 2 == 0 else "#1a1a1a"
-                cell  = self._make_cell(val, bg, color, col_width, row_height)
-                cell.move_to(_np.array([c_idx * col_width, y_pos, 0]))
+                cell  = self._make_cell(val, bg, color, widths[c_idx], row_height)
+                cell.move_to(_np.array([xs[c_idx], y_pos, 0]))
                 row.add(cell)
                 row_cells.append(cell)
 
@@ -1296,26 +1299,22 @@ class ArchitectureSelector(VGroup):
 
                 y_cursor -= col_height + 0.12
 
-            # ── representative models ─────────────────────────────────────────
+            # ── representative models + task list ─────────────────────────────
+            # Chained with next_to (not fixed offsets) so multi-line blocks never overlap
+            # the title of the block below them.
+            models_title = _txt("Models:", color, scale=LABEL_SCALE - 0.04)
+            models_title.move_to(_np.array([0, y_cursor - 0.22, 0]))
             models_lbl = Text(spec["models"], font="Monospace") \
                              .scale(LABEL_SCALE - 0.06).set_color(color)
-            models_lbl.move_to(_np.array([0, y_cursor - 0.30, 0]))
-            y_cursor -= models_lbl.height + 0.35
-
-            models_title = _txt("Models:", color, scale=LABEL_SCALE - 0.04)
-            models_title.next_to(models_lbl, UP, buff=0.06)
-
-            col_group.add(models_title, models_lbl)
-
-            # ── task list ────────────────────────────────────────────────────
-            tasks_lbl = Text(spec["tasks"], font="Monospace") \
-                            .scale(LABEL_SCALE - 0.06).set_color(LIGHT_GRAY)
-            tasks_lbl.move_to(_np.array([0, y_cursor - 0.20, 0]))
+            models_lbl.next_to(models_title, DOWN, buff=0.08)
 
             tasks_title = _txt("Best for:", LIGHT_GRAY, scale=LABEL_SCALE - 0.04)
-            tasks_title.next_to(tasks_lbl, UP, buff=0.06)
+            tasks_title.next_to(models_lbl, DOWN, buff=0.30)
+            tasks_lbl = Text(spec["tasks"], font="Monospace") \
+                            .scale(LABEL_SCALE - 0.06).set_color(LIGHT_GRAY)
+            tasks_lbl.next_to(tasks_title, DOWN, buff=0.08)
 
-            col_group.add(tasks_title, tasks_lbl)
+            col_group.add(models_title, models_lbl, tasks_title, tasks_lbl)
 
             # ── position column ───────────────────────────────────────────────
             col_group.move_to(_np.array([x_pos, 0, 0]))
@@ -1324,11 +1323,13 @@ class ArchitectureSelector(VGroup):
             self.add(col_group)
 
         # vertical separator lines between columns
+        y_top = max(c.get_top()[1] for c in self._columns) + 0.15      # sized from the columns,
+        y_bot = min(c.get_bottom()[1] for c in self._columns) - 0.15   # not from frame coordinates
         for i in range(len(names) - 1):
             x_sep = x_start + (i + 1) * (col_width + COL_GAP) - COL_GAP / 2
             sep   = DashedLine(
-                _np.array([x_sep,  1.5, 0]),
-                _np.array([x_sep, -4.5, 0]),
+                _np.array([x_sep, y_top, 0]),
+                _np.array([x_sep, y_bot, 0]),
                 color=COLORS["dim"], stroke_width=0.7, dash_length=0.10,
             )
             self.add(sep)

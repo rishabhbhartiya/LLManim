@@ -1,0 +1,54 @@
+# A narrated tour of how a large language model works, using the architecture scenes.
+# Render with:  llmanim render llm_tour.yaml
+title: Inside a large language model
+scenes:
+  - type: title
+    text: Inside a Large Language Model
+    subtitle: From text to the next word
+    narration: Let's follow one sentence through a transformer, from tokens all the way to the next predicted word.
+
+  - type: embedding_space
+    heading: Words become points in space
+    analogies: [[man, woman], [king, queen]]
+    narration: Each token is turned into a vector. Similar meanings end up close together, and directions in this space carry meaning, like the step from man to woman.
+
+  - type: transformer_block
+    heading: The transformer block
+    style: gpt
+    narration: Vectors then flow through a stack of identical blocks. Each block has attention, a feed-forward network, layer norms, and residual connections.
+
+  - type: ffn
+    heading: The feed-forward network
+    d_model: 512
+    d_ff: 2048
+    activation: gelu
+    narration: Inside each block the feed-forward network first expands the vector to four times its width, applies an activation, then compresses it back.
+
+  - type: moe_router
+    heading: Mixture of experts
+    n_experts: 8
+    top_k: 2
+    narration: Some models replace that network with many experts, and a router sends each token to only the best two.
+
+  - type: kv_cache
+    heading: Generating fast
+    tokens: [The, cat, sat, "on", the]   # quote "on": unquoted, YAML reads it as true
+    narration: To generate text quickly, the model caches the keys and values of every earlier token, so each new step only computes one new slot.
+
+  - type: lora
+    heading: Fine-tuning cheaply
+    d_in: 4096
+    d_out: 4096
+    rank: 8
+    narration: To adapt a model without retraining everything, LoRA learns two thin matrices instead of updating the whole weight matrix.
+
+  - type: quantization
+    heading: Shrinking the model
+    bits: [8, 4]
+    params_billion: 7
+    narration: Quantization rounds the weights onto a coarse grid, so a seven billion parameter model fits in a quarter of the memory.
+
+  - type: scaling_law
+    heading: Why bigger works
+    exponent: 0.05
+    narration: And across many orders of magnitude, loss keeps falling as a smooth power law of compute. That predictability is why models keep growing.

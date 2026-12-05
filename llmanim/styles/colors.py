@@ -17,6 +17,8 @@ from llmanim.styles.colors import (
 )
 """
 
+from __future__ import annotations
+
 from manim.utils.color import ManimColor
 
 
@@ -142,6 +144,32 @@ MEMORY_COLORS:    dict[str, ManimColor] = _to_manim(_MEMORY_HEX)
 SAMPLING_COLORS:  dict[str, ManimColor] = _to_manim(_SAMPLING_HEX)
 
 TOKEN_PALETTE: list[ManimColor] = [ManimColor(h) for h in _TOKEN_PALETTE_HEX]
+
+
+# ---------------------------------------------------------------------------
+# FLAT CONSTANTS  (the names documented in the README colour table)
+# ---------------------------------------------------------------------------
+# Plain hex strings, accepted anywhere Manim takes a colour. llmanim.base.shapes
+# re-exports these, so both import paths keep working.
+
+TOKEN_COLOR       = "#4CAF50"   # tokens, raw input
+EMBEDDING_COLOR   = "#2196F3"   # embeddings, weight matrices
+ATTENTION_COLOR   = "#9C27B0"   # attention mechanisms
+FFN_COLOR         = "#FF9800"   # feed-forward networks
+NORM_COLOR        = "#00BCD4"   # layer normalisation
+OUTPUT_COLOR      = "#F44336"   # output logits
+
+QUERY_COLOR       = "#E91E63"   # query (Q) vectors
+KEY_COLOR         = "#3F51B5"   # key (K) vectors
+VALUE_COLOR       = "#009688"   # value (V) vectors
+WEIGHT_COLOR      = "#795548"
+
+HIGHLIGHT_COLOR   = "#FFEB3B"   # highlights, focus
+ARROW_COLOR       = "#FFFFFF"
+DIM_COLOR         = "#555555"   # dimmed / background elements
+POSITIVE_COLOR    = "#2196F3"
+NEGATIVE_COLOR    = "#F44336"
+BACKGROUND_COLOR  = "#1E1E2E"
 
 
 # ---------------------------------------------------------------------------

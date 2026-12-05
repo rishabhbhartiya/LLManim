@@ -1,0 +1,46 @@
+# A narrated interpretability tour: code, attention heads, induction, the logit lens.
+# Render with:  llmanim render interp.yaml
+title: Looking inside a transformer
+scenes:
+  - type: title
+    text: Looking Inside a Transformer
+    subtitle: What do attention heads actually do?
+    narration: Researchers can open a trained model and read what its attention heads and layers are doing. Let's look at three of the clearest findings.
+
+  - type: code
+    heading: First, the operation itself
+    filename: attention.py
+    code: |
+      def attention(q, k, v):
+          d = q.shape[-1]
+          scores = q @ k.T / d ** 0.5
+          weights = softmax(scores, dim=-1)
+          return weights @ v
+    highlight:
+      - {lines: [3, 3], note: "every query is compared with every key"}
+      - {lines: [4, 5], note: "the weights decide how much of each value to mix in"}
+    narration: Every head runs this same small function. What differs between heads is what their learned queries and keys look for.
+
+  - type: attention_patterns
+    heading: Heads specialise
+    patterns: [previous_token, first_token, local_window, induction]
+    narration: "Trained heads settle into recognisable jobs: looking one token back, parking attention on the first token, watching nearby words, or following repeated text."
+
+  - type: induction_heads
+    heading: Copying from context
+    tokens: [Harry, Potter, was, odd, ".", Then, Harry]
+    narration: Two heads cooperate. One notes what came before each token. The other finds an earlier copy of the current token and looks at what followed it. That is how a model continues a pattern it has seen once.
+
+  - type: logit_lens
+    heading: The logit lens
+    prompt: The Eiffel Tower is in the city of
+    candidates: [Paris, London, Rome, Berlin, the]
+    layers: 12
+    narration: And if we decode each layer's state as if it were the final one, we can watch the answer emerge. Early layers prefer a wrong guess, and Paris takes over in the later layers.
+
+  - type: bullets
+    heading: What we learned
+    items:
+      - Heads specialise in simple, readable jobs
+      - Circuits of heads implement in-context learning
+      - Answers are built up gradually, layer by layer

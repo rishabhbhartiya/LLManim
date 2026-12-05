@@ -20,6 +20,8 @@ Usage:
     )
 """
 
+from __future__ import annotations
+
 from manim import *
 import numpy as np
 from .shapes import (

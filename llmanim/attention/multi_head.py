@@ -260,13 +260,13 @@ class HeadSplitAnim(VGroup):
 
         # ── Dimension brace ───────────────────────────────────────────────────
         brace = Brace(self.chunk_rects[0], DOWN, buff=0.5, color=GRAY)
-        brace_lbl = brace.get_text(
-            f"d_k = {self.d_k}", buff=0.08,
+        brace_lbl = brace.get_tex(
+            rf"d_k = {self.d_k}", buff=0.08,
         )
         brace_lbl.set(font_size=self.fs - 1, color=GRAY)
         full_brace = Brace(chunks, UP, buff=0.04, color=GRAY)
-        full_brace_lbl = full_brace.get_text(
-            f"d_model = {self.d_model}", buff=0.08,
+        full_brace_lbl = full_brace.get_tex(
+            rf"d_{{\mathrm{{model}}}} = {self.d_model}", buff=0.08,
         )
         full_brace_lbl.set(font_size=self.fs - 1, color=GRAY)
         self.dim_labels = VGroup(brace, brace_lbl, full_brace, full_brace_lbl)

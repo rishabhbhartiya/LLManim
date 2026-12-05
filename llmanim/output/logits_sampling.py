@@ -58,7 +58,7 @@ from manim import (
 )
 
 from llmanim.styles.colors import (
-    UI_COLORS, SAMPLING_COLORS, COMPONENT_COLORS, TOKEN_PALETTE,
+    UI_COLORS, SAMPLING_COLORS, COMPONENT_COLORS, MATH_COLORS, TOKEN_PALETTE,
 )
 from llmanim.styles.constants import SAMPLING, TIMING, TOKEN, TYPOGRAPHY as TY
 from llmanim.styles.fonts import (
@@ -848,7 +848,7 @@ class TokenSelectionAnim(VGroup):
         >>> self.play(*sel.animate_sample_arrow(), run_time=0.5)
         """
         return [
-            self._arrow.animate.set_opacity(1).run_time(TIMING.ARROW_DRAW),
+            self._arrow.animate(run_time=TIMING.ARROW_DRAW).set_opacity(1),
             *self._bar.animate_highlight(self._sidx),
         ]
 
@@ -990,13 +990,13 @@ class KVCacheAnim(VGroup):
 
         # Legend
         k_dot = Rectangle(width=0.25, height=0.12,
-                          fill_color=COMPONENT_COLORS["key"], fill_opacity=0.8,
+                          fill_color=MATH_COLORS["key"], fill_opacity=0.8,
                           stroke_width=0)
         v_dot = Rectangle(width=0.25, height=0.12,
-                          fill_color=COMPONENT_COLORS["value"], fill_opacity=0.8,
+                          fill_color=MATH_COLORS["value"], fill_opacity=0.8,
                           stroke_width=0)
-        k_lbl = make_text("K", style=STYLE.SMALL, color=COMPONENT_COLORS["key"])
-        v_lbl = make_text("V", style=STYLE.SMALL, color=COMPONENT_COLORS["value"])
+        k_lbl = make_text("K", style=STYLE.SMALL, color=MATH_COLORS["key"])
+        v_lbl = make_text("V", style=STYLE.SMALL, color=MATH_COLORS["value"])
         k_lbl.next_to(k_dot, RIGHT, buff=0.06)
         v_dot.next_to(k_lbl, RIGHT, buff=0.25)
         v_lbl.next_to(v_dot, RIGHT, buff=0.06)
@@ -1019,8 +1019,8 @@ class KVCacheAnim(VGroup):
 
     def _make_slot(self, empty: bool = True, token: str = "") -> VGroup:
         """Build one KV cache slot (K sub-cell on top, V below)."""
-        k_color = UI_COLORS["surface"] if empty else COMPONENT_COLORS["key"]
-        v_color = UI_COLORS["surface"] if empty else COMPONENT_COLORS["value"]
+        k_color = UI_COLORS["surface"] if empty else MATH_COLORS["key"]
+        v_color = UI_COLORS["surface"] if empty else MATH_COLORS["value"]
 
         k_cell = Rectangle(
             width=self.SLOT_W, height=self.SUBH,

@@ -781,7 +781,8 @@ class LayerNormBlock(VGroup):
                 r"\frac{x - \mu}{\sigma + \varepsilon} + \beta",
                 font_size=TY.FORMULA,
             )
-            self._formula.to_edge(UP, buff=0.40)
+            # relative to the steps, not the frame: the block must stay a self-contained unit
+            self._formula.next_to(VGroup(self._step1, self._step2, self._step3), UP, buff=0.55)
 
             self.add(
                 self._formula,
@@ -833,6 +834,37 @@ class LayerNormBlock(VGroup):
         anims += [Create(self._arr23, run_time=TIMING.ARROW_DRAW)]
         anims += self._step3.animate_full()
         return anims
+
+    def animate_stages(self) -> list:
+        """
+        The same pipeline as :meth:`animate_full_pass`, split into stages.
+
+        Returns a list of animation lists; play them one after another::
+
+            for stage in ln.animate_stages():
+                self.play(*stage)
+
+        (Playing every animation of ``animate_full_pass`` at once is much shorter but loses
+        the step-by-step explanation, and can fail when two animations touch the same object.)
+        """
+        if self._compact:
+            return [self.animate_compact()]
+        return [
+            [FadeIn(self._formula, run_time=TIMING.LABEL_FADE)],
+            self._step1.animate_show_mean(),
+            # animate_subtract() fades the cells in *and* transforms them in the same instant,
+            # which Manim cannot align - so run its three parts one after another.
+            [Create(self._step1._arrow), FadeIn(self._step1._fml)] + self._step1._after.animate_appear(),
+            self._step1._after.animate_update(self._step1._centered),
+            self._step1._after.animate_mean_line(),
+            [Create(self._arr12, run_time=TIMING.ARROW_DRAW)],
+            self._step2.animate_show_spread(),
+            self._step2.animate_divide(),
+            [Create(self._arr23, run_time=TIMING.ARROW_DRAW)],
+            self._step3.animate_show_params(),
+            self._step3.animate_scale(),
+            self._step3.animate_shift(),
+        ]
 
 
 # ============================================================
@@ -1295,7 +1327,7 @@ class RMSNormBlock(VGroup):
                 r"\text{RMSNorm}(x) = \frac{x}{\text{RMS}(x)} \cdot \gamma",
                 font_size=TY.FORMULA,
             )
-            title.to_edge(UP, buff=0.40)
+            title.next_to(VGroup(self._input_bar, self._normed_bar, self._output_bar), UP, buff=0.55)
 
             self.add(
                 title,
@@ -1338,3 +1370,14 @@ class RMSNormBlock(VGroup):
         )
         anims += self._output_bar.animate_appear()
         return anims
+
+    def animate_stages(self) -> list:
+        """Same as :meth:`animate_full_pass`, as stages to play one after another."""
+        if self._compact:
+            return [self.animate_compact()]
+        return [
+            self._input_bar.animate_appear(),
+            self._normed_bar.animate_appear(),
+            self._normed_bar.animate_update([v for v in self._normed_bar.get_values()]),
+            self._output_bar.animate_appear(),
+        ]

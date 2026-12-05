@@ -300,15 +300,15 @@ class WeightMatrix(VGroup):
         self.d_k = d_k
         self.cell_w = cell_w
         self.cell_h = cell_h
-        self.color = _QKV_COLORS[kind]
+        self.kind_color = _QKV_COLORS[kind]
 
         # ---- grid ----
         self.cells = _grid(d_model, d_k, cell_w, cell_h,
                            fill_color=_C["bg_cell"],
-                           stroke_color=self.color)
+                           stroke_color=self.kind_color)
         # tint the whole grid with the kind color
         for cell in self.cells:
-            cell.set_fill(self.color, opacity=0.18)
+            cell.set_fill(self.kind_color, opacity=0.18)
         self.add(self.cells)
 
         # ---- column overlays for highlighting ----
@@ -317,7 +317,7 @@ class WeightMatrix(VGroup):
             overlay = Rectangle(
                 width=cell_w,
                 height=cell_h * d_model,
-                fill_color=self.color,
+                fill_color=self.kind_color,
                 fill_opacity=0.0,
                 stroke_width=0,
             )
@@ -332,20 +332,20 @@ class WeightMatrix(VGroup):
 
         # ---- border ----
         self.border = SurroundingRectangle(
-            self.cells, color=self.color, buff=0.04, stroke_width=2
+            self.cells, color=self.kind_color, buff=0.04, stroke_width=2
         )
         self.add(self.border)
 
         # ---- dimension braces ----
-        b_rows, t_rows = _dim_brace(self.cells, LEFT, str(d_model), color=self.color)
-        b_cols, t_cols = _dim_brace(self.cells, UP, str(d_k), color=self.color)
+        b_rows, t_rows = _dim_brace(self.cells, LEFT, str(d_model), color=self.kind_color)
+        b_cols, t_cols = _dim_brace(self.cells, UP, str(d_k), color=self.kind_color)
         self._braces = VGroup(b_rows, t_rows, b_cols, t_cols)
         self.add(self._braces)
 
         # ---- matrix label ----
         tex_label = _QKV_W_LABELS[kind]
         self.label = MathTex(
-            rf"\mathbf{{{tex_label}}}", font_size=32, color=self.color
+            rf"\mathbf{{{tex_label}}}", font_size=32, color=self.kind_color
         )
         self.label.next_to(self.border, DOWN, buff=0.25)
         self.add(self.label)
@@ -357,7 +357,7 @@ class WeightMatrix(VGroup):
 
     def highlight_col(self, col_idx: int) -> Animation:
         overlay = self._col_overlays[col_idx]
-        target = overlay.copy().set_fill(self.color, opacity=0.55)
+        target = overlay.copy().set_fill(self.kind_color, opacity=0.55)
         return Transform(overlay, target, run_time=0.35)
 
     def dehighlight_col(self, col_idx: int) -> Animation:
@@ -367,7 +367,7 @@ class WeightMatrix(VGroup):
 
     def pulse(self) -> Animation:
         return Flash(
-            self.border, color=self.color, flash_radius=0.25,
+            self.border, color=self.kind_color, flash_radius=0.25,
             line_length=0.15, num_lines=12, run_time=0.6,
         )
 
@@ -533,7 +533,7 @@ class LinearLayerAnim(VGroup):
         self.kind = kind
         self.n_in = n_in
         self.n_out = n_out
-        self.color = _QKV_COLORS[kind]
+        self.kind_color = _QKV_COLORS[kind]
         self.node_radius = node_radius
 
         v_in = 0.42 * (n_in - 1)
@@ -551,7 +551,7 @@ class LinearLayerAnim(VGroup):
         # ---- output nodes ----
         self._out_nodes = VGroup()
         for j in range(n_out):
-            d = Dot(radius=node_radius, color=self.color)
+            d = Dot(radius=node_radius, color=self.kind_color)
             d.move_to(RIGHT * (h_spacing / 2)
                       + UP * (v_out / 2 - j * (v_out / max(n_out - 1, 1))))
             self._out_nodes.add(d)
@@ -575,14 +575,14 @@ class LinearLayerAnim(VGroup):
         # ---- input / output labels ----
         lbl_in = Text("input\n(d_model)", font_size=14, color=_C["token"])
         lbl_in.next_to(self._in_nodes, LEFT, buff=0.25)
-        lbl_out = Text(f"output\n(d_k)", font_size=14, color=self.color)
+        lbl_out = Text(f"output\n(d_k)", font_size=14, color=self.kind_color)
         lbl_out.next_to(self._out_nodes, RIGHT, buff=0.25)
         self.add(lbl_in, lbl_out)
 
         # ---- weight matrix equation (hidden until show_matrix_equation) ----
         tex = (rf"\mathbf{{X}} \cdot \mathbf{{W_{{{self.kind}}}}}"
                rf" = \mathbf{{{self.kind}}}")
-        self._equation = MathTex(tex, font_size=28, color=self.color)
+        self._equation = MathTex(tex, font_size=28, color=self.kind_color)
         self._equation.next_to(self, DOWN, buff=0.45)
         self._equation.set_opacity(0)
         self.add(self._equation)
@@ -610,13 +610,13 @@ class LinearLayerAnim(VGroup):
         anims = []
         for i, in_node in enumerate(self._in_nodes):
             anims.append(
-                Flash(in_node, color=self.color,
+                Flash(in_node, color=self.kind_color,
                       flash_radius=self.node_radius * 2.5,
                       num_lines=6, run_time=0.4)
             )
         for out_node in self._out_nodes:
             anims.append(
-                Flash(out_node, color=self.color,
+                Flash(out_node, color=self.kind_color,
                       flash_radius=self.node_radius * 2.5,
                       num_lines=6, run_time=0.35)
             )
@@ -627,7 +627,7 @@ class LinearLayerAnim(VGroup):
         return AnimationGroup(
             Transform(self._equation, target, run_time=0.6),
             Flash(self._equation.copy().set_opacity(1),
-                  color=self.color, flash_radius=0.4, run_time=0.5),
+                  color=self.kind_color, flash_radius=0.4, run_time=0.5),
         )
 
 
@@ -669,7 +669,7 @@ class ProjectionAnim:
         self.d_model = d_model
         self.d_k = d_k
         self.kind = kind
-        self.color = _QKV_COLORS[kind]
+        self.kind_color = _QKV_COLORS[kind]
 
         # ---- build sub-objects ----
         self.input_mat = InputMatrix(
@@ -741,7 +741,7 @@ class ProjectionAnim:
     def title_label(self) -> MathTex:
         """Return a scene title for this projection kind."""
         tex = (rf"\text{{QKV Projection — }}\mathbf{{W_{{{self.kind}}}}}")
-        lbl = MathTex(tex, font_size=30, color=self.color)
+        lbl = MathTex(tex, font_size=30, color=self.kind_color)
         lbl.to_edge(UP, buff=0.25)
         return lbl
 

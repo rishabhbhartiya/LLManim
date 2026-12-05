@@ -19,6 +19,8 @@ v1.2  – VectorBar: cells are now added to VGroup BEFORE positioning,
       – All other classes unchanged from v1.1.
 """
 
+from __future__ import annotations
+
 from manim import *
 import numpy as np
 
@@ -27,24 +29,24 @@ import numpy as np
 # 🎨  GLOBAL STYLE CONSTANTS
 # ─────────────────────────────────────────────
 
-TOKEN_COLOR       = "#4CAF50"
-EMBEDDING_COLOR   = "#2196F3"
-ATTENTION_COLOR   = "#9C27B0"
-FFN_COLOR         = "#FF9800"
-NORM_COLOR        = "#00BCD4"
-OUTPUT_COLOR      = "#F44336"
-
-QUERY_COLOR       = "#E91E63"
-KEY_COLOR         = "#3F51B5"
-VALUE_COLOR       = "#009688"
-WEIGHT_COLOR      = "#795548"
-
-HIGHLIGHT_COLOR   = "#FFEB3B"
-ARROW_COLOR       = WHITE
-DIM_COLOR         = "#555555"
-POSITIVE_COLOR    = "#2196F3"
-NEGATIVE_COLOR    = "#F44336"
-BACKGROUND_COLOR  = "#1E1E2E"
+from llmanim.styles.colors import (  # noqa: E402,F401  single source of truth
+    ARROW_COLOR,
+    ATTENTION_COLOR,
+    BACKGROUND_COLOR,
+    DIM_COLOR,
+    EMBEDDING_COLOR,
+    FFN_COLOR,
+    HIGHLIGHT_COLOR,
+    KEY_COLOR,
+    NEGATIVE_COLOR,
+    NORM_COLOR,
+    OUTPUT_COLOR,
+    POSITIVE_COLOR,
+    QUERY_COLOR,
+    TOKEN_COLOR,
+    VALUE_COLOR,
+    WEIGHT_COLOR,
+)
 
 
 # ─────────────────────────────────────────────

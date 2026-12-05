@@ -56,6 +56,33 @@ from llmanim.styles.constants import TYPOGRAPHY as T
 # FONT FAMILY NAMES
 # ---------------------------------------------------------------------------
 
+def _installed_fonts() -> set:
+    """Font families Pango can see (empty set if it cannot be queried)."""
+    try:
+        import manimpango
+
+        return set(manimpango.list_fonts())
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+_AVAILABLE = _installed_fonts()
+
+
+def _pick(*candidates: str) -> str:
+    """First installed family from *candidates*; "" (Pango's default) if none is installed.
+
+    Manim prints a long warning for every Text() that names a missing font, and then falls
+    back anyway - so resolve the fallback once, here, instead.
+    """
+    if not _AVAILABLE:          # cannot detect: trust the preferred name
+        return candidates[0]
+    for name in candidates:
+        if name in _AVAILABLE:
+            return name
+    return ""
+
+
 class FONTS:
     """
     Central font-family registry.
@@ -65,34 +92,34 @@ class FONTS:
     """
 
     # -- Primary display / heading -------------------------------------------
-    DISPLAY         = "Outfit"
+    DISPLAY         = _pick("Outfit", "Poppins", "Montserrat", "Inter", "DejaVu Sans")
     """
     Geometric sans-serif. Used for scene titles, section headings, big
     callout numbers.  Clean, modern, immediately readable at large sizes.
     """
 
     # -- Body / UI labels ----------------------------------------------------
-    SANS            = "IBM Plex Sans"
+    SANS            = _pick("IBM Plex Sans", "Inter", "Open Sans", "Roboto", "DejaVu Sans")
     """
     Neutral humanist sans. Body text, UI labels, captions, tooltips.
     Highly legible at small sizes on dark backgrounds.
     """
 
     # -- Monospace / code / token IDs ----------------------------------------
-    MONO            = "JetBrains Mono"
+    MONO            = _pick("JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", "Liberation Mono", "Monospace")
     """
     Developer-grade monospace. Token text, token IDs, matrix cell values,
     any code-like content.  Ligature support; great on dark backgrounds.
     """
 
-    MONO_ALT        = "IBM Plex Mono"
+    MONO_ALT        = _pick("IBM Plex Mono", "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", "Monospace")
     """
     Secondary monospace fallback (same family as IBM Plex Sans).
     Use when JetBrains Mono is unavailable.
     """
 
     # -- Serif accent --------------------------------------------------------
-    SERIF           = "Crimson Pro"
+    SERIF           = _pick("Crimson Pro", "Crimson Text", "Lora", "DejaVu Serif", "Liberation Serif")
     """
     Elegant serif. Section narrative text, equation explanations,
     pull-quotes.  Adds visual contrast against the sans UI.

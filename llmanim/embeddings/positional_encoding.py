@@ -34,6 +34,7 @@ Usage
 from __future__ import annotations
 
 from manim import (
+    RoundedRectangle,
     VGroup, Rectangle, Text, MathTex,
     Arrow, Line, Dot, Axes,
     Scene, Animation, AnimationGroup, Succession,
@@ -514,7 +515,7 @@ class PositionBadges(VGroup):
             color = tok_colors[idx % len(tok_colors)]
 
             # token rect
-            rect = Rectangle(
+            rect = RoundedRectangle(
                 width=box_w, height=box_h,
                 fill_color=color, fill_opacity=0.78,
                 stroke_color=WHITE, stroke_width=1.0,
@@ -528,7 +529,7 @@ class PositionBadges(VGroup):
             token_group.move_to(_np.array([x_cursor, 0, 0]))
 
             # position badge (small pill below the token)
-            pill = Rectangle(
+            pill = RoundedRectangle(
                 width=0.36, height=0.26,
                 fill_color=badge_color, fill_opacity=0.92,
                 stroke_color=WHITE, stroke_width=0.8,

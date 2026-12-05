@@ -63,10 +63,18 @@ class TestMakeAttentionWeights:
 
 
 class TestMakeTokenSequence:
-    def test_returns_list(self):
-        result = make_token_sequence(["hello", "world"])
-        assert isinstance(result, list)
-        assert len(result) == 2
+    def test_returns_tokens_and_ids(self):
+        tokens, ids = make_token_sequence(["hello", "world"])
+        assert isinstance(tokens, list) and isinstance(ids, list)
+        assert len(tokens) == len(ids)
+
+    def test_special_tokens_added(self):
+        tokens, _ = make_token_sequence(["hello", "world"])
+        assert tokens == ["[CLS]", "hello", "world", "[SEP]"]
+
+    def test_no_special_tokens(self):
+        tokens, ids = make_token_sequence(["hello", "world"], add_special=False)
+        assert tokens == ["hello", "world"] and len(ids) == 2
 
 
 class TestValueToColor:

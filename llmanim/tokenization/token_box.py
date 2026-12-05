@@ -463,6 +463,11 @@ class TokenRow(VGroup):
         row.move_to(center)
         self.add(row)
 
+    @property
+    def boxes(self) -> list:
+        """Alias for :attr:`token_boxes` (the name used in the README)."""
+        return self.token_boxes
+
     # ── animations ────────────────────────────
 
     def appear(self, lag: float = 0.10) -> AnimationGroup:
@@ -763,7 +768,7 @@ class BPEStepDisplay(VGroup):
               for i in idxs if i < len(self._before_row.token_boxes)]
         )
         brace = Brace(pair_group, UP, color=HIGHLIGHT_COLOR)
-        merge_lbl = brace.get_text("merge!", font_size=16).set_color(HIGHLIGHT_COLOR)
+        merge_lbl = brace.get_text("merge!").scale(16 / 48).set_color(HIGHLIGHT_COLOR)
         scene.play(*anims)
         scene.play(FadeIn(brace), FadeIn(merge_lbl))
         scene.wait(0.4)

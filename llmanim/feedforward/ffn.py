@@ -45,6 +45,7 @@ from manim import (
     LEFT, RIGHT, UP, DOWN, ORIGIN,
     WHITE, GRAY, DARK_GRAY, LIGHT_GRAY,
     interpolate_color,
+    ManimColor,
     rate_functions, PI,
     Brace,
     DashedLine, DashedVMobject,
@@ -122,7 +123,8 @@ def _txt(s: str, color=LIGHT_GRAY, scale: float = LABEL_SCALE) -> Text:
 
 def _dim_brace(mob, direction, label: str, color=LIGHT_GRAY) -> VGroup:
     b   = Brace(mob, direction, buff=0.10, color=color)
-    lbl = b.get_text(label).scale(LABEL_SCALE).set_color(color)
+    # get_text() is text-mode LaTeX, where a bare "_" is an error ("d_model")
+    lbl = b.get_text(label.replace("_", r"\_")).scale(LABEL_SCALE).set_color(color)
     return VGroup(b, lbl)
 
 
@@ -176,7 +178,7 @@ class _DimBar(VGroup):
         for i in range(n):
             # intensity: bright in the middle, dimmer at the edges
             t    = abs(i / max(n - 1, 1) - 0.5) * 2      # 0 = centre, 1 = edge
-            fill = interpolate_color(color, DARK_GRAY, t * 0.62)
+            fill = interpolate_color(ManimColor(color), DARK_GRAY, t * 0.62)
             cell = Rectangle(
                 width=cs * 0.90, height=height,
                 fill_color=fill, fill_opacity=0.85,
