@@ -24,9 +24,71 @@ llmanim demo attention      # renders the attention-mechanism video (480p)
 
 Or install nothing: [open the Colab notebook](https://colab.research.google.com/github/rishabhbhartiya/LLManim/blob/main/notebooks/LLManim_quickstart.ipynb) or use [Docker](#docker).
 
-[Installation](#installation) · [Quick Start](#quick-start) · [Components](#components) · [Examples](#example-videos) · [Contributing](CONTRIBUTING.md)
+**Use it with Claude:** [download the skill](https://github.com/rishabhbhartiya/LLManim/releases/latest/download/llmanim-video.skill) · [`skills/llmanim-video`](https://github.com/rishabhbhartiya/LLManim/tree/main/skills/llmanim-video)
+
+[Examples](#example-videos) · [Claude skill](#claude-skill) · [Installation](#installation) · [Quick Start](#quick-start) · [Docs](https://llmanim.readthedocs.io/en/latest/) · [Scene types](https://llmanim.readthedocs.io/en/latest/scenes.html) · [Contributing](CONTRIBUTING.md)
 
 </div>
+
+---
+
+## Example Videos
+
+Five complete video scripts ship **inside the package** (`llmanim/examples/`), so they work straight after `pip install`:
+
+| # | `llmanim demo ...` | Scene | Topic |
+|---|------|-------|-------|
+| 1 | `token` | `WhatIsAToken` | Tokenization basics |
+| 2 | `embeddings` | `TokenEmbeddings` | Embedding lookup |
+| 3 | `attention` | `AttentionMechanism` | Q, K, V & softmax |
+| 4 | `multihead` | `MultiHeadAttention` | Multiple attention heads |
+| 5 | `forward` | `FullForwardPass` | Complete forward pass |
+
+### Video 1 — What is a Token?
+
+<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/WhatIsAToken.gif" alt="What is a Token?" width="720" />
+
+### Video 2 — Token Embeddings
+
+<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/TokenEmbeddings.gif" alt="Token Embeddings" width="720" />
+
+### Video 3 — Attention Mechanism
+
+<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/AttentionMechanism.gif" alt="Attention Mechanism" width="720" />
+
+### Video 4 — Multi-Head Attention
+
+<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/MultiHeadAttention.gif" alt="Multi-Head Attention" width="720" />
+
+### Video 5 — Full Forward Pass
+
+<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/FullForwardPass.gif" alt="Full Transformer Forward Pass" width="720" />
+
+```bash
+llmanim list                      # show all bundled demos
+llmanim demo attention            # 480p preview (default)
+llmanim demo forward -q h         # 1080p   (l=480p m=720p h=1080p p=2k k=4k)
+llmanim demo token --no-latex     # force the no-LaTeX renderer
+llmanim demo attention -p         # open the video when finished
+```
+
+The scripts are plain Manim scenes: copy one and run `manim -pqh <file>.py <Scene>` to edit freely.
+
+---
+
+## Claude skill
+
+[`skills/llmanim-video/`](https://github.com/rishabhbhartiya/LLManim/tree/main/skills/llmanim-video) is an [Agent Skill](https://agentskills.io): it lets Claude (and other
+agents that support the format) turn a request such as "animate how attention works" into a rendered explainer
+video. It writes the YAML spec from a ready-made recipe, checks it, previews every scene as a contact sheet,
+and then renders the video with subtitles and YouTube chapters.
+
+- **claude.ai:** [download `llmanim-video.skill`](https://github.com/rishabhbhartiya/LLManim/releases/latest/download/llmanim-video.skill) (from the [latest release](https://github.com/rishabhbhartiya/LLManim/releases/latest)),
+  then Customize → Skills → upload.
+- **Claude Code:** copy `skills/llmanim-video/` to `~/.claude/skills/llmanim-video/`.
+
+The skill installs LLManim and Manim on first use, so its sandbox needs access to PyPI.
+Release steps: [docs/RELEASING.md](https://github.com/rishabhbhartiya/LLManim/blob/main/docs/RELEASING.md).
 
 ---
 
@@ -172,35 +234,7 @@ at least as long as its `narration` takes to read, and the same spec renders as 
 
 ### Scene types
 
-| group | `type` | what it shows |
-|---|---|---|
-| core | `title` `text` `bullets` `equation` | cards, key statements, bullet reveals, formulas (including step-by-step morphs) |
-| llm | `tokens` | token boxes with sequential highlights |
-| llm | `attention` | attention heatmap that reveals row by row and calls out what a token attends to |
-| llm | `sampling` | how **temperature, top-k and top-p** reshape next-token probabilities |
-| data | `bar_chart` `line_chart` | static charts, and animated **bar races** (`values` as frames + `sort: true`) |
-| stats | `distribution` | normal, t, chi2, exponential, uniform, beta, gamma, binomial, Poisson; parameter sweeps; shaded probabilities |
-| stats | `clt` | central limit theorem: sample means converge to a bell curve |
-| stats | `histogram` | the same data with more bins; data inline, from a **CSV column**, or generated |
-| stats | `regression` | least-squares fit with residuals and R² |
-| stats | `hypothesis_test` | z / t test: rejection region, observed statistic, p-value, verdict |
-| stats | `confidence_interval` | "what 95% confident really means": many intervals, how many capture the truth |
-| stats | `bayes_update` | a Beta prior sharpening into a posterior as coin flips arrive |
-| architecture | `transformer_block` `layer_stack` `model_overview` | one block with residual arcs, N stacked layers, the whole model with data flowing through |
-| architecture | `ffn` `activation_functions` `moe_router` | feed-forward expansion and compression, ReLU/GELU/SiLU curves, mixture-of-experts routing |
-| architecture | `layer_norm` `rms_norm` `residual_connection` `prenorm_vs_postnorm` | normalisation step by step, skip connections, where the norm goes |
-| architecture | `qkv_projection` `multi_head_grid` `architecture_families` `model_comparison` | Q/K/V projections, parallel heads, encoder vs decoder families, a model-zoo table |
-| embeddings | `embedding_lookup` `embedding_space` `rope` `positional_waves` `positional_matrix` `bpe_merge` | token to vector, word analogies as arrows, rotary and sinusoidal positions, one BPE merge |
-| inference | `kv_cache` `inference_loop` `context_window` | the cache filling slot by slot, autoregressive generation, a context window filling up |
-| llm | `pipeline` | any flow of steps with an optional loop: RAG, RLHF, agent loops, training pipelines |
-| llm | `lora` `quantization` `scaling_law` `gradient_descent` | LoRA with the real parameter savings, rounding onto a bit grid with memory bars, power-law scaling, learning-rate effects |
-| interpretability | `logit_lens` `induction_heads` `attention_patterns` | decode every layer to watch an answer emerge, the two-head circuit behind in-context copying, what different heads specialise in |
-| code | `code` | syntax-highlighted listing that appears line by line, then spotlights line ranges with notes (any Pygments language) |
-| training | `lr_schedule` `optimizer_race` | warmup + cosine/linear/step decay, SGD vs momentum vs Adam on a ravine |
-| inference | `speculative_decoding` `flash_attention` | a draft model's guesses verified in one pass, tiled attention that never stores the N×N matrix |
-| alignment | `preference_pairs` | RLHF / DPO: chosen vs rejected answers and what each recipe does with them |
-| llm | `bpe_train` | the real byte-pair-encoding algorithm run on your word counts, merge by merge |
-| core | `image` | any PNG/JPG (logo, diagram, screenshot) scaled to fit, with a caption |
+LLManim ships **55 scene types** (titles, tokens, attention, sampling, charts, statistics, whole transformer blocks, normalisation, embeddings, KV cache, LoRA, quantization, interpretability, code listings and more). Every type with all its fields, defaults and an example is in the **[Scene reference](https://llmanim.readthedocs.io/en/latest/scenes.html)**.
 
 ```bash
 llmanim blocks                    # list scene types
@@ -244,156 +278,17 @@ or from Python: `from llmanim.hf import attention_from_model` / `attention_from_
 (the latter works with attention arrays from any framework and needs no extra dependencies).
 Keep texts to 20 tokens or fewer so the heatmap stays legible. `type: logit_lens` accepts `model:` too (a causal LM with a recognisable final norm: GPT-2, LLaMA-style, GPT-NeoX, OPT).
 
-## Example Videos
-
-Five complete video scripts ship **inside the package** (`llmanim/examples/`), so they work straight after `pip install`:
-
-| # | `llmanim demo ...` | Scene | Topic |
-|---|------|-------|-------|
-| 1 | `token` | `WhatIsAToken` | Tokenization basics |
-| 2 | `embeddings` | `TokenEmbeddings` | Embedding lookup |
-| 3 | `attention` | `AttentionMechanism` | Q, K, V & softmax |
-| 4 | `multihead` | `MultiHeadAttention` | Multiple attention heads |
-| 5 | `forward` | `FullForwardPass` | Complete forward pass |
-
-### Video 1 — What is a Token?
-
-<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/WhatIsAToken.gif" alt="What is a Token?" width="720" />
-
-### Video 2 — Token Embeddings
-
-<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/TokenEmbeddings.gif" alt="Token Embeddings" width="720" />
-
-### Video 3 — Attention Mechanism
-
-<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/AttentionMechanism.gif" alt="Attention Mechanism" width="720" />
-
-### Video 4 — Multi-Head Attention
-
-<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/MultiHeadAttention.gif" alt="Multi-Head Attention" width="720" />
-
-### Video 5 — Full Forward Pass
-
-<img src="https://raw.githubusercontent.com/rishabhbhartiya/LLManim/main/videos/FullForwardPass.gif" alt="Full Transformer Forward Pass" width="720" />
-
-```bash
-llmanim list                      # show all bundled demos
-llmanim demo attention            # 480p preview (default)
-llmanim demo forward -q h         # 1080p   (l=480p m=720p h=1080p p=2k k=4k)
-llmanim demo token --no-latex     # force the no-LaTeX renderer
-llmanim demo attention -p         # open the video when finished
-```
-
-The scripts are plain Manim scenes: copy one and run `manim -pqh <file>.py <Scene>` to edit freely.
-
 ---
 
-## Components
+## Documentation
 
-### Base Shapes — `llmanim.base.shapes`
+Full docs: **<https://llmanim.readthedocs.io/en/latest/>**
 
-| Class | Description | Key Methods |
-|-------|-------------|-------------|
-| `MatrixBox(rows, cols)` | Colored grid for weight matrices | `.highlight_row(r)`, `.highlight_col(c)`, `.fill_anim()` |
-| `VectorBar(dim, values)` | Colored strip for embedding vectors | `.pulse()`, `.highlight_dim(i)`, `.add_value_labels()` |
-| `TokenBox(text, token_id)` | Rounded rectangle for a single token | `.highlight()`, `.shake()` (see note under Tokenization) |
-| `LabeledBlock(label)` | Named rectangular block | `.highlight()`, `.expand_to(mob)` |
-| `SoftmaxCurve(logits)` | Probability bar chart | `.set_temperature(T)`, `.show_values()` |
-| `MathLabel(latex)` | LaTeX equation label | `.write()`, `.unwrite()` |
-| `ConnectionLine(srcs, tgts)` | Fully connected layer lines | `.draw()`, `.activate(i,j)`, `.pulse_all()` |
-
-### Animations — `llmanim.base.animations`
-
-| Function | Description |
-|----------|-------------|
-| `flow_through(mob, path)` | Animate an object along a path |
-| `matrix_multiply_anim(A, B, C, scene)` | Step-by-step matrix multiplication |
-| `highlight_sequence(boxes)` | Flash boxes one by one |
-| `attention_flow(tokens, weights)` | Weighted attention arrows between tokens |
-| `data_flow_arrow(A, B, label)` | Animated labeled arrow between mobjects |
-| `equation_reveal(terms, scene)` | Build an equation term by term |
-| `pulse_glow(mob)` | Expanding glow effect |
-| `zoom_into(mob, scene)` | Zoom in and back out |
-| `forward_pass_pulse(blocks)` | Light pulse travelling through layers |
-
-### Utilities — `llmanim.base.utils`
-
-| Function | Description |
-|----------|-------------|
-| `softmax(x, temperature)` | Numerically stable softmax |
-| `scaled_dot_product(Q, K, V, mask)` | Full attention computation |
-| `causal_mask(seq_len)` | Upper-triangular causal mask |
-| `sinusoidal_pe(seq_len, d_model)` | Sinusoidal positional encoding |
-| `make_attention_weights(seq_len, n_heads)` | Generate demo attention weights |
-| `make_token_sequence(words)` | Create a demo token sequence |
-| `value_to_color(v)` | Map a float to a Manim color |
-| `attention_palette(weights)` | Color palette from attention weights |
-| `apply_dark_theme(scene)` | Set dark background on a Scene |
-
-### Tokenization — `llmanim.tokenization.token_box`
-
-| Class | Description |
-|-------|-------------|
-| `TokenRow(tokens, token_ids)` | A horizontal row of token boxes |
-| `TokenBox(text, token_id)` | Individual token visualization |
-| `SpecialTokenBox(text)` | Special tokens like `[CLS]`, `[SEP]` |
-| `BPEStepDisplay` | Step-by-step byte-pair-encoding merges |
-| `VocabTable` | Vocabulary lookup table |
-| `ContextWindowBar` | Context window capacity indicator |
-| `TokenSplitAnimation` | A word splitting into sub-word tokens |
-| `TokenIDMapping` | Token to integer-ID lookup |
-
-> **Note:** there are two `TokenBox` classes. `llmanim.tokenization.token_box.TokenBox` adds
-> `.pop_in()` / `.pop_out()`; `llmanim.base.shapes.TokenBox` is the lighter variant.
-
----
-
-## Color System
-
-All colors are in `llmanim.styles.colors`:
-
-| Constant | Hex | Used for |
-|----------|-----|----------|
-| `TOKEN_COLOR` | `#4CAF50` | Tokens, raw input |
-| `EMBEDDING_COLOR` | `#2196F3` | Embeddings, weight matrices |
-| `ATTENTION_COLOR` | `#9C27B0` | Attention mechanisms |
-| `FFN_COLOR` | `#FF9800` | Feed-forward networks |
-| `NORM_COLOR` | `#00BCD4` | Layer normalization |
-| `OUTPUT_COLOR` | `#F44336` | Output logits |
-| `QUERY_COLOR` | `#E91E63` | Query (Q) vectors |
-| `KEY_COLOR` | `#3F51B5` | Key (K) vectors |
-| `VALUE_COLOR` | `#009688` | Value (V) vectors |
-| `HIGHLIGHT_COLOR` | `#FFEB3B` | Highlights, focus |
-| `DIM_COLOR` | `#555555` | Dimmed / background elements |
-
----
-
-## Project Structure
-
-```
-LLManim/
-├── llmanim/           # Installed package (import as llmanim)
-│   ├── attention/               # QKV projection, scores, output, multi-head
-│   ├── base/                    # shapes.py, animations.py, utils.py, tex.py (no-LaTeX mode)
-│   ├── blocks/                  # transformer_block.py
-│   ├── embeddings/              # embedding_lookup.py, positional_encoding.py
-│   ├── feedforward/             # ffn.py
-│   ├── normalization/           # layer_norm.py
-│   ├── output/                  # logits_sampling.py
-│   ├── styles/                  # colors.py, constants.py, fonts.py
-│   ├── tokenization/            # token_box.py
-│   ├── cli.py                   # the `llmanim` command (demo / list / doctor / render / validate / schema / blocks / init)
-│   ├── spec/                    # YAML/JSON video specs: registry, validation, schema, runtime, scene blocks
-│   ├── specs/                   # starter specs (attention.yaml, stats.yaml) shipped in the wheel
-│   ├── stats/                   # distribution registry (SciPy) behind the stats scenes
-│   ├── hf.py                    # optional real-model attention (Hugging Face)
-│   ├── examples/                # demo videos, shipped in the wheel
-│   └── full_model.py
-├── notebooks/                   # Colab quickstart
-├── Dockerfile
-├── videos/                      # Output GIFs for all example scenes
-└── tests/
-```
+- [Scene reference](https://llmanim.readthedocs.io/en/latest/scenes.html): every scene type and field for YAML/JSON specs
+- [Components](https://llmanim.readthedocs.io/en/latest/components.html): shapes, animations, utilities and tokenization classes for your own Manim scenes
+- [Color system](https://llmanim.readthedocs.io/en/latest/colors.html): the colour constants in `llmanim.styles.colors`
+- [Project structure](https://llmanim.readthedocs.io/en/latest/structure.html): what lives where in the package
+- API reference: generated from the docstrings, linked from the docs home page
 
 ---
 
@@ -406,22 +301,6 @@ LLManim/
 5. **Render** — final export with `-pqh` or `-pqk`
 6. **Voiceover** — record audio to match animation timing
 7. **Edit** — combine in your video editor of choice
-
----
-
-## Claude skill
-
-[`skills/llmanim-video/`](skills/llmanim-video) is an [Agent Skill](https://agentskills.io): it lets Claude (and other
-agents that support the format) turn a request such as "animate how attention works" into a rendered explainer
-video. It writes the YAML spec from a ready-made recipe, checks it, previews every scene as a contact sheet,
-and then renders the video with subtitles and YouTube chapters.
-
-- **claude.ai:** download `llmanim-video.skill` from the [latest release](https://github.com/rishabhbhartiya/LLManim/releases/latest),
-  then Customize → Skills → upload.
-- **Claude Code:** copy `skills/llmanim-video/` to `~/.claude/skills/llmanim-video/`.
-
-The skill installs LLManim and Manim on first use, so its sandbox needs access to PyPI.
-Release steps: [docs/RELEASING.md](docs/RELEASING.md).
 
 ---
 

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Claude skill `skills/llmanim-video/` (also attached to each GitHub release as `llmanim-video.skill`) and
   `docs/RELEASING.md` with the release checklist.
 
+### Changed
+- README: examples and the Claude skill come first; the scene-type table, component tables, colour table and project
+  tree moved to the docs (Scene reference, Components, Color system, Project structure pages on Read the Docs).
+
 ## [0.1.4]
 
 ### Added
